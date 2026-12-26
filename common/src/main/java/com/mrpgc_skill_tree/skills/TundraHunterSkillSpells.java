@@ -5,6 +5,7 @@ import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.util.Identifier;
 import com.mrpg_lib.effect.MRPGCEffects;
+import com.mrpg_lib.compat.spell_engine.particle.MoreSpellParticles;
 import net.spell_engine.api.datagen.SpellBuilder;
 import net.spell_engine.api.entity.SpellEngineAttributes;
 import net.spell_engine.api.render.LightEmission;
@@ -14,7 +15,6 @@ import net.spell_engine.api.spell.fx.ParticleGroup;
 import net.spell_engine.api.spell.fx.ParticleGroupBuilder;
 import net.spell_engine.api.spell.fx.Sound;
 import net.spell_engine.api.spell.summon.AttributeScaling;
-import net.spell_engine.api.util.TriState;
 import net.spell_engine.api.spell.tooltip.TooltipTokens;
 import net.spell_engine.client.util.Color;
 import net.spell_engine.fx.SpellEngineParticles;
@@ -112,22 +112,19 @@ public class TundraHunterSkillSpells {
                 + TooltipTokens.effect(effect.id, 0,
                         Identifier.of(EntityAttributes.GENERIC_MOVEMENT_SPEED.getIdAsString()))
                 + " increased movement speed and ranged haste for {effect_duration} sec.";
-        var spell = SpellBuilder.createSpellModifier();
+        var spell = MrpgSkillSpells.createModifierAlikePassiveSpell();
         spell.school = MrpgSkillSpells.tundraHunterSchool;
 
-        var modifier = new Spell.Modifier();
-        modifier.spell_pattern = "archers_expansion:frozen_shot";
+        var trigger = SpellBuilder.Triggers.specificSpellHit("archers_expansion:frozen_shot");
+        trigger.impact.impact_type = Spell.Impact.Action.Type.STATUS_EFFECT.toString();
+        trigger.target_conditions = List.of(MrpgSkillSpells.hasFrosted());
+        spell.passive.triggers = List.of(trigger);
+
+        spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
         var impact = SpellBuilder.Impacts.effectSet(effect.id.toString(), 4, 0);
         impact.action.apply_to_caster = true;
-        SpellBuilder.configureImpactEnableCondition(impact,
-                SpellBuilder.TargetConditions.ofPredicate(MrpgSkillSpells.HAS_FROSTED));
-        impact.target_modifiers.get(0).execute = TriState.ALLOW;
-
-        modifier.mutate_impacts = Spell.Modifier.ImpactListModifier.APPEND;
-        modifier.impacts = List.of(impact);
-
-        spell.modifiers = List.of(modifier);
+        spell.impacts = List.of(impact);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.TUNDRA_HUNTER));
     }
@@ -401,8 +398,7 @@ public class TundraHunterSkillSpells {
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
         var trigger = SpellBuilder.Triggers.arrowHit();
-        var condition = new Spell.TargetCondition();
-        condition.entity_predicate_id = MrpgSkillSpells.HAS_FROSTED.id().toString();
+        var condition = MrpgSkillSpells.hasFrosted();
         trigger.target_conditions = List.of(condition);
         spell.passive.triggers = List.of(trigger);
 
@@ -540,13 +536,13 @@ public class TundraHunterSkillSpells {
         // undeclared dependency, and this site overrides no appearance field, so the id
         // resolves through the same registry with the entry's own defaults intact.
         cloud.client_data.particles = List.of(
-                ParticleGroupBuilder.of("mrpg_lib:ice_trap")
+                ParticleGroupBuilder.of(MoreSpellParticles.ICE_TRAP)
                         .batch(b -> b.shape(ParticleGroup.Shape.PILLAR)
                                 .count(4).speed(0, 0)
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)));
         spell.deliver.clouds = List.of(cloud);
 
-        var impact = SpellBuilder.Impacts.effectAdd(MRPGCEffects.FROSTED.id.toString(), 7, 0,6);
+        var impact = SpellBuilder.Impacts.effectAdd(MRPGCEffects.FROSTED.id.toString(), 7, 0, 9);
         MrpgSkillSpells.freezeImmuneDeny(impact);
         impact.action.status_effect.refresh_duration = true;
         var damage = SpellBuilder.Impacts.damage(0.4F, 0);

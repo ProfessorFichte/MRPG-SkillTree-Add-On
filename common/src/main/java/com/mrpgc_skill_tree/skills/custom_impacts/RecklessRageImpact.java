@@ -28,7 +28,7 @@ public class RecklessRageImpact implements SpellHandlers.CustomImpact {
                 playerEntity.removeStatusEffect(MrpgSkillEffects.RECKLESS_RAGE.entry);
                 return new SpellHandlers.ImpactResult(false, false);
             }else{
-                if(self_damage_calc > actual_health_player){
+                if(self_damage_calc >= actual_health_player){
                     playerEntity.setHealth(0.5F);
                 }else{
                     playerEntity.setHealth(actual_health_player- self_damage_calc);

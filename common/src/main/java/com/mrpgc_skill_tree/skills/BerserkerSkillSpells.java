@@ -2,6 +2,7 @@ package com.mrpgc_skill_tree.skills;
 
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.util.Identifier;
+import com.mrpg_lib.compat.spell_engine.particle.MoreSpellParticles;
 import com.mrpg_lib.effect.MRPGCEffects;
 import net.spell_engine.api.datagen.SpellBuilder;
 import net.spell_engine.api.effect.SpellEngineEffects;
@@ -50,8 +51,7 @@ public class BerserkerSkillSpells {
 
         var trigger = SpellBuilder.Triggers.meleeAttackImpact();
         trigger.chance = 0.25F;
-        var condition = new Spell.TargetCondition();
-        condition.entity_predicate_id = MrpgSkillSpells.HAS_RAGE.id().toString();
+        var condition = MrpgSkillSpells.hasRage();
         trigger.caster_conditions = List.of(condition);
         spell.passive.triggers = List.of(trigger);
 
@@ -311,7 +311,7 @@ public class BerserkerSkillSpells {
 
         var debuff = SpellBuilder.Impacts.effectSet(effect.id.toString(), 6, 0);
         SpellBuilder.configureImpactEnableCondition(debuff,
-                SpellBuilder.TargetConditions.ofPredicate(MrpgSkillSpells.HAS_BLEEDING));
+                MrpgSkillSpells.hasBleeding());
         debuff.target_modifiers.get(0).execute = TriState.ALLOW;
         spell.impacts = List.of(debuff);
 
@@ -414,8 +414,7 @@ public class BerserkerSkillSpells {
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
         var trigger = SpellBuilder.Triggers.meleeAttackImpact();
-        var condition = new Spell.TargetCondition();
-        condition.entity_predicate_id = MrpgSkillSpells.HAS_BLEEDING.id().toString();
+        var condition = MrpgSkillSpells.hasBleeding();
         trigger.target_conditions = List.of(condition);
         spell.passive.triggers = List.of(trigger);
 
@@ -479,9 +478,8 @@ public class BerserkerSkillSpells {
 
         var trigger = SpellBuilder.Triggers.roll();
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
-        var condition = new Spell.TargetCondition();
-        condition.entity_predicate_id = MrpgSkillSpells.HAS_RAGE.id().toString();
-        trigger.target_conditions = List.of(condition);
+        var condition = MrpgSkillSpells.hasRage();
+        trigger.caster_conditions = List.of(condition);
         spell.passive.triggers = List.of(trigger);
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
@@ -572,7 +570,7 @@ public class BerserkerSkillSpells {
                         .batch(b -> b.shape(ParticleGroup.Shape.PIPE).widthFactor(2F)
                                 .count(15).speed(0.3F, 0.5F)
                                 .invert(true)),
-                ParticleGroupBuilder.of("berserker_rpg:rage_particle")
+                ParticleGroupBuilder.of(MoreSpellParticles.RAGE_PAR)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .count(10).speed(0.1F, 0.5F)
                                 .preTravel(7F)));

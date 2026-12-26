@@ -233,7 +233,7 @@ public class MrpgWeaponSkills {
 
         var damage = SpellBuilder.Impacts.damage(0.35F, 0F);
         damage.visuals = Fx.Visuals.of(
-                ParticleGroupBuilder.of("spell_engine:smoke_medium")
+                ParticleGroupBuilder.of(SpellEngineParticles.smoke_medium)
                         .batch(b -> b.shape(ParticleGroup.Shape.PIPE)
                                 .verticalOrigin(ParticleGroupBuilder.Batches.CENTER)
                                 .count(20).speed(0.1F, 3.0F)));
@@ -426,7 +426,7 @@ public class MrpgWeaponSkills {
 
         execute.target_modifiers = List.of(healthModifier, bossModifier);
         execute.visuals = Fx.Visuals.of(
-                ParticleGroupBuilder.of("mrpg_lib:stone_explosion")
+                ParticleGroupBuilder.of(MoreSpellParticles.STONE_EXPLOSION)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .verticalOrigin(ParticleGroupBuilder.Batches.CENTER)
                                 .count(1.0F).speed(0.5F, 0.5F)));
@@ -485,7 +485,7 @@ public class MrpgWeaponSkills {
         var damage = SpellBuilder.Impacts.damage(0.3F);
         damage.school = SpellSchools.ARCANE;
         damage.visuals = Fx.Visuals.of(
-                ParticleGroupBuilder.of("mrpg_lib:music_note")
+                ParticleGroupBuilder.of(MoreSpellParticles.MUSIC_NOTE)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .verticalOrigin(ParticleGroupBuilder.Batches.CENTER)
                                 .count(6).speed(0.1F, 0.2F)));

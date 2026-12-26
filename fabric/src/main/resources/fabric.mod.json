@@ -2,15 +2,17 @@
 	"schemaVersion": 1,
 	"id": "mrpgc_skill_tree",
 	"version": "${version}",
-	"name": "MRPG Classes - RPG-Series Skill Tree Add On",
-	"description": "RPG Series Skill Tree Add-On for the More RPG Classes!",
+	"name": "More RPG Classes - Skill Tree",
+	"description": "Skill Tree (RPG Series) Add-On, adding skill trees for the RPG classes!",
 	"authors": [
 		"Fichte"
 	],
 	"contact": {
-		"sources": "https://github.com/ProfessorFichte"
+		"homepage": "https://modrinth.com/mod/more-rpg-classes-skill-tree",
+		"sources": "https://github.com/ProfessorFichte/MRPG-SkillTree-Add-On",
+		"issues": "https://github.com/ProfessorFichte/MRPG-SkillTree-Add-On/issues"
 	},
-	"license": "All Rights Reserved",
+	"license": "ARR",
 	"icon": "assets/mrpgc_skill_tree/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -40,7 +42,10 @@
 	"custom": {
 		"modmenu": {
 			"links": {
-				"modmenu.discord": "https://discord.gg/AShKd5XrTu"
+				"modmenu.discord": "https://discord.gg/AShKd5XrTu",
+				"modmenu.kofi": "https://ko-fi.com/fichteee",
+				"modmenu.modrinth": "https://modrinth.com/mod/more-rpg-classes-skill-tree",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/mrpgc-skill-tree"
 			}
 		}
 	}

@@ -1,28 +1,62 @@
-# 1.3.1 - 1.21.1
-- Fixed the "lasts N sec longer" nodes not doing anything for Tornado, Healing Rain, Alter Ego and Terra Circle, they now extend how long those stay out
+# Changelog
+
+All notable changes to More RPG Classes - Skill Tree are documented in this file.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.3.2+1.21.1]
+
+### Changed
+- Icy Rebirth (Tundra Hunter) can now stack Frosted up to level X, so it still leads to Frozen Solid with the new frost rule of More RPG Library
+- Jolly Time now spawns a spinning beer mug floating above its zone, with foamy particles
+- Melodic Protection now shows orbiting shields around you, one per stack
+
+### Fixed
+
+- Fixed Reckless Rage leaving the player at exactly 0 health when its cost matched the remaining health
+- Sound effects are now mono and 48 kHz, so they come from the right direction and get quieter with distance like vanilla sounds
+
+## [1.3.1+1.21.1]
+
+### Changed
+
 - Reworked the Dual Shot nodes, so they actually work: Improved Dual Shot is now +8% arrow damage instead of crit chance, Instant Reload gives each arrow a 15% chance to reset Dual Shot's cooldown, and Heavy Arrow Tips pushes targets away on hit
-- Fixed Rapid Currents adding hidden launch speed and delay to Waterballs
 - Renamed the Berserker spell and passive ids so spell_1 is the brute group and spell_2 is the fanatic group, like for the other classes (e.g. berserker_tier_2_spell_1_root is now Apprehend, Wild Rage is spell_2). 
 - Datapacks that reference the old berserker spell ids need updating.
+
+### Fixed
+
+- Fixed the "lasts N sec longer" nodes not doing anything for Tornado, Healing Rain, Alter Ego and Terra Circle, they now extend how long those stay out
+- Fixed Rapid Currents adding hidden launch speed and delay to Waterballs
 - Fixed Modifiers & Passives that check for specific status effects (Thx LeDok)
 
-# 1.3.0 - 1.21.1
+## [1.3.0+1.21.1]
+
+### Changed
+
 - Adopt Spell Engine 1.10.9 & More RPG Library 2.8.0
 - **BREAKING for modpack/datapack developers:** More RPG Library's namespace was renamed `more_rpg_classes` -> `mrpg_lib` (and its advancement root moved to `mrpg_lib:root`). If you have any data files, loot tables, tags or advancements that reference the old `more_rpg_classes:`/`more_rpg_content:` ids from this mod or MRPGL, update them to `mrpg_lib:`
 - Updated internal advancement parents, mod dependency declarations (fabric.mod.json, neoforge.mods.toml)
+
+### Fixed
+
 - Fixed Skill Tree layout: some spell modifiers & passives were placed on the wrong side of their class branch (Deadeye Fast Shot / Bouncing Arrow, Earth Shattering Stone / Terra Circle, all Berserker passives, all Water Wizard spell modifiers & passives) and now match their spell book's spell group
 
-# 1.2.0 - 1.21.1
-- ** New Content Update **
+## [1.2.0+1.21.1]
+
+### Added
+
 - Added a new layout for Weapon Skills & the Spell Skill Tree (Thanks LeDok!)
 - Added Nodes for all the new Spell Expansion Spells
 - Added Weapon Skill Modifiers for RPG Series Plus / More RPG Classes Weapons
+
+### Changed
+
+- ** New Content Update **
 - The Bard and Witcher Class now also received their own Skill Tree Branches!
 - **DISCLAIMER:** This is still a Beta Version for public testing and balancing feedback.
 - Some new Passives & Modifiers might have missing Sound Effects, Particle Effects and Models.
 - **Technical Changes and Reworks**
 - Adopt Spell Engine 1.10.* & Skill Tree (RPG-Series) Version 1.6.*
-- Remove Forgified Fabric API (FFAPI) as a dependency
 - The Witcher Passive and Modifiers Files are located in the Witcher mod itself, if you want to tweak those
 - "Second Wave" Water passive: casting a Water spell now launches a ground-hugging wave projectile that pierces every target, damaging and knocking them back
 - Cleave (Berserker): now a 30% chance on melee hits to deal flat bonus damage, instead of a 20% chance to stack Grievous Wounds
@@ -45,55 +79,113 @@
 - Cleansing Storm (Water): Healing Rain impacts now have a 50% chance to remove a harmful effect from the target, instead of reducing its cooldown by 8 seconds
 - Endless Tide (Water): each Tidal Wave impact now reduces its own cooldown by 1 second, instead of increasing its travel duration by 6 seconds
 
-# 1.1.2 - 1.21.1
+### Removed
+
+- Remove Forgified Fabric API (FFAPI) as a dependency
+
+## [1.1.2+1.21.1]
+
+### Fixed
+
 - Fixed a crash due to a wrong model_id path in the tundra_hunter_spec_a_passive_1 spell
 
-# 1.1.1 - 1.21.1
+## [1.1.1+1.21.1]
+
+### Changed
+
 -  Github Issue: #5 Console log Spam with Blind with Rage: Fixed the Log Spam of the Blind with Rage Effect, because of a wrong particle id
 
-# 1.1.0 - 1.21.1
+## [1.1.0+1.21.1]
+
+### Changed
+
 - Update for the new Spell Engine 1.9 API Changes
 
-# 1.0.8 - 1.21.1
+## [1.0.8+1.21.1]
+
+### Added
+
 - Add Logger with Instructions for NeoForge Servers where the Skill Tree Changes don't show up
-- Fix MRPGC Skill Node Descriptions not being shown
-- Fix Force Release Translation
 - Add Tenacity Attribute to Ragnarok, Sury's Tenacity & Terrain Mastery
 
-# 1.0.7 - 1.21.1
+### Fixed
+
+- Fix MRPGC Skill Node Descriptions not being shown
+- Fix Force Release Translation
+
+## [1.0.7+1.21.1]
+
+### Changed
+
 - Bump tweaks config version because of several issues
 - Attempt to fix Skill Tree Change snot loading on Neoforge Server
 
-# 1.0.6 - 1.21.1
+## [1.0.6+1.21.1]
+
+### Changed
+
 - Update for new MRPG-Lib Version
 
-# 1.0.5 - 1.21.1
+## [1.0.5+1.21.1]
+
+### Changed
+
 - increase range of spinning slash and slightly increase its damaging duration
-- Fix War Archer Spec A Passive
 - Slightly Nerf Splish Splash Modifier for the Water Whip Spell
 - Better scaling for Poison Skill Nodes from the Deadeye Class
+
+### Fixed
+
+- Fix War Archer Spec A Passive
 - Fix Resourcepack not loading for Neoforge
 
-# 1.0.4 - 1.21.1
-- Move to Architectury Enviroment for Multiloader
-- NeoForge Beta!
+## [1.0.4+1.21.1]
+
+### Added
+
 - add some missing status effects icons
-- improve some status effect icons
 - add some arrow indicators for buffs & debuffs for status effect icons that look like the spells icons
 
-# 1.0.3 - 1.21.1
+### Changed
+
+- Move to Architectury Enviroment for Multiloader
+- NeoForge Beta!
+- improve some status effect icons
+
+## [1.0.3+1.21.1]
+
+### Changed
+
 - Increase High Water pressure cooldown duration, nerf stun duration & trigger chance
+
+### Fixed
+
 - Fix Earthen Blessing not stacking
 - Fix Norse Blood Ritual not working
 
-# 1.0.2 - 1.21.1
-- Fix wrong War Archer Node Connection
-- Change confusing named Disable-Config
-- Nerf Combustive Shot (War-Archer Spell Modifier 4)
+## [1.0.2+1.21.1]
+
+### Added
+
 - Add Cooldown to soothing mist
 
-# 1.0.1 - 1.21.1
+### Changed
+
+- Change confusing named Disable-Config
+- Nerf Combustive Shot (War-Archer Spell Modifier 4)
+
+### Fixed
+
+- Fix wrong War Archer Node Connection
+
+## [1.0.1+1.21.1]
+
+### Changed
+
 - The Skill Tree now still loads, if you do not have all the required classes installed
 
-# 1.0.0 - 1.21.1
+## [1.0.0+1.21.1]
+
+### Changed
+
 - Initial Release

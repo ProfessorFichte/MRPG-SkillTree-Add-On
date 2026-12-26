@@ -47,11 +47,12 @@ public class MrpgSkillEffects {
                     )
             )
     ));
+    public static final float EYE_OF_THE_STORM_CRIT_CHANCE = 0.075F;
     public static Effects.Entry EYE_OF_THE_STORM = add(new Effects.Entry(Identifier.of(MOD_ID, "eye_of_the_storm"),
             "Eye of the Storm",
             "Increased air spell critical chance.",
             new SpellVulnerabilityStatusEffect(StatusEffectCategory.HARMFUL, MoreSpellSchools.AIR.color)
-                    .setVulnerability(MoreSpellSchools.AIR, new SpellPower.Vulnerability(0, 0.075F, 0))
+                    .setVulnerability(MoreSpellSchools.AIR, new SpellPower.Vulnerability(0, EYE_OF_THE_STORM_CRIT_CHANCE, 0))
             ,
             new EffectConfig(
                     List.of(

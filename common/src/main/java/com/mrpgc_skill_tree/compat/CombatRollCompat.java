@@ -1,5 +1,6 @@
 package com.mrpgc_skill_tree.compat;
 
+import com.mrpgc_skill_tree.MRPGCSkillTreeAddOn;
 import net.combat_roll.Platform;
 import net.combat_roll.api.event.ServerSideRollEvents;
 import net.combat_roll.client.RollEffect;
@@ -25,9 +26,8 @@ public class CombatRollCompat {
                         if (Platform.networkS2C_CanSend(serverPlayer, Packets.RollAnimation.PACKET_ID)) {
                             Platform.networkS2C_Send(serverPlayer, forwardPacket);
                         }
-                    } catch (Exception var3) {
-                        Exception e = var3;
-                        e.printStackTrace();
+                    } catch (Exception e) {
+                        MRPGCSkillTreeAddOn.LOGGER.error("Failed to send the roll animation to {}", serverPlayer.getName().getString(), e);
                     }
 
                 });

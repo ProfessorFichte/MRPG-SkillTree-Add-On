@@ -436,7 +436,7 @@
   "skill.mrpgc_skill_tree.weapon_witcher_swords_root.title": "Witcher Sword Specialisation",
   "spell.mrpgc_skill_tree.air_tier_1_passive_1.description": "Air spell impacts have {trigger_chance} chance to increase the casters Spell Haste by {effect|mrpgc_skill_tree:impetus} for {effect_duration} sec.",
   "spell.mrpgc_skill_tree.air_tier_1_passive_1.name": "Impetus",
-  "spell.mrpgc_skill_tree.air_tier_1_passive_2.description": "Air spell impacts on targets below 30%% makes the target more vulnerable to spell crits for {effect_duration} sec.",
+  "spell.mrpgc_skill_tree.air_tier_1_passive_2.description": "Air spell impacts on targets below 30%% makes the target more vulnerable to spell crits, increasing crit chance by 7.5%% for {effect_duration} sec.",
   "spell.mrpgc_skill_tree.air_tier_1_passive_2.name": "Eye of the Storm",
   "spell.mrpgc_skill_tree.air_tier_2_passive_1.description": "{trigger_chance} chance upon rolling to leave tailwind behind for {cloud_duration} sec, increasing movement speed by {effect|mrpgc_skill_tree:tailwind} for {effect_duration} sec.",
   "spell.mrpgc_skill_tree.air_tier_2_passive_1.name": "Tailwind",

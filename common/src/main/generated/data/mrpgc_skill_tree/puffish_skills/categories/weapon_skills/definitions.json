@@ -371,7 +371,7 @@
     "icon": {
       "type": "texture",
       "data": {
-        "texture": "forcemaster_rpg:textures/spell/burstcrack.png"
+        "texture": "mrpg_lib:textures/spell/burstcrack.png"
       }
     },
     "required_mods": [

@@ -15,6 +15,7 @@
     "type": "CLOUD",
     "clouds": [
       {
+        "despawn_ticks": 10,
         "volume": {
           "radius": 4.0,
           "area": {
@@ -44,7 +45,7 @@
             {
               "id": "spell_engine:smoke_medium",
               "appearance": {
-                "color": 4294928127,
+                "color": 4291376127,
                 "motion": "STATIC"
               },
               "batch": {
@@ -72,6 +73,91 @@
                 "max_speed": 0.1,
                 "extent": 3.5
               }
+            },
+            {
+              "id": "spell_engine:smoke_medium",
+              "appearance": {
+                "color": 4291376076,
+                "motion": "FLOAT"
+              },
+              "batch": {
+                "count": 0.5,
+                "shape": "PILLAR",
+                "anchor": "ENTITY",
+                "vertical_origin": 0.1,
+                "min_speed": 0.025,
+                "max_speed": 0.05
+              }
+            }
+          ],
+          "model_fx": [
+            {
+              "model_id": "mrpgc_skill_tree:spell_effect/jolly_time",
+              "light_emission": "NONE",
+              "positioning": {
+                "vertical": 0.0
+              },
+              "initial": [
+                {
+                  "operation": "scale",
+                  "x": -1.0,
+                  "y": -1.0,
+                  "z": -1.0
+                },
+                {
+                  "operation": "translate",
+                  "x": 0.0,
+                  "y": 1.0,
+                  "z": 0.0
+                }
+              ],
+              "animations": [
+                {
+                  "start": 0,
+                  "end": 20,
+                  "easing": "EASE_OUT_QUAD",
+                  "operation": "scale",
+                  "x": 1.0,
+                  "y": 1.0,
+                  "z": 1.0
+                },
+                {
+                  "start": 0,
+                  "end": 20,
+                  "easing": "EASE_OUT_QUAD",
+                  "operation": "rotate",
+                  "x": 0.0,
+                  "y": 1440.0,
+                  "z": 0.0
+                },
+                {
+                  "start": 20,
+                  "end": 120,
+                  "easing": "LINEAR",
+                  "operation": "rotate",
+                  "x": 0.0,
+                  "y": 360.0,
+                  "z": 0.0
+                },
+                {
+                  "start": 120,
+                  "end": 130,
+                  "easing": "EASE_IN_QUAD",
+                  "operation": "rotate",
+                  "x": 0.0,
+                  "y": 1080.0,
+                  "z": 0.0
+                },
+                {
+                  "start": 120,
+                  "end": 130,
+                  "easing": "EASE_IN_QUAD",
+                  "operation": "scale",
+                  "x": -1.0,
+                  "y": -1.0,
+                  "z": -1.0
+                }
+              ]
             }
           ]
         }

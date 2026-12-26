@@ -1,17 +1,18 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-#issueTrackerURL = ""
-license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/ProfessorFichte/MRPG-SkillTree-Add-On/issues"
+license = "ARR"
 
 [[mods]]
 modId = "mrpgc_skill_tree"
 version = "${version}"
 displayName = "More RPG Classes - Skill Tree"
+displayURL = "https://modrinth.com/mod/more-rpg-classes-skill-tree"
 authors = "Fichte"
 description = '''
-RPG Series Skill Tree Add-On for the More RPG Classes!
+Skill Tree (RPG Series) Add-On, adding skill trees for the RPG classes!
 '''
-#logoFile = ""
+logoFile = "assets/mrpgc_skill_tree/icon.png"
 
 [[dependencies.mrpgc_skill_tree]]
 modId = "neoforge"
@@ -48,6 +49,26 @@ versionRange = "[${more_rpg_library_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
+[[dependencies.mrpgc_skill_tree]]
+modId = "spell_power"
+type = "required"
+versionRange = "[${spell_power_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.mrpgc_skill_tree]]
+modId = "puffish_skills"
+type = "required"
+versionRange = "[${pufferfish_skills_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.mrpgc_skill_tree]]
+modId = "ranged_weapon_api"
+type = "required"
+versionRange = "[${ranged_weapon_api_version},)"
+ordering = "AFTER"
+side = "BOTH"
 
 [[mixins]]
 config = "mrpgc-skill-tree-add-on.mixins.json"

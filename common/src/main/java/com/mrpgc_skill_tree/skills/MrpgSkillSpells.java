@@ -1,5 +1,6 @@
 package com.mrpgc_skill_tree.skills;
 
+import com.mrpg_lib.effect.MRPGCEffects;
 import net.minecraft.util.Identifier;
 import com.mrpg_lib.compat.spell_power.MoreSpellSchools;
 import net.spell_engine.api.datagen.SpellBuilder;
@@ -123,9 +124,21 @@ public class MrpgSkillSpells {
         modifier.execute = TriState.DENY;
         impact.target_modifiers = List.of(modifier);
     }
-    static final SpellEntityPredicates.Entry HAS_BLEEDING = SpellEntityPredicates.hasEffectOptimized(SpellEngineEffects.BLEED.id);
-    static final SpellEntityPredicates.Entry HAS_FROSTED = SpellEntityPredicates.hasEffectOptimized(Identifier.of("mrpg_lib", "frosted"));
-    static final SpellEntityPredicates.Entry HAS_RAGE = SpellEntityPredicates.hasEffectOptimized(Identifier.of("berserker_rpg", "rage"));
+    static Spell.TargetCondition hasBleeding() {
+        return hasEffect(SpellEngineEffects.BLEED.id);
+    }
+    static Spell.TargetCondition hasFrosted() {
+        return hasEffect(MRPGCEffects.FROSTED.id);
+    }
+    static Spell.TargetCondition hasRage() {
+        return hasEffect(Identifier.of("berserker_rpg", "rage"));
+    }
+    static Spell.TargetCondition hasEffect(Identifier effectId) {
+        var condition = new Spell.TargetCondition();
+        condition.entity_predicate_id = SpellEntityPredicates.HAS_EFFECT.id().toString();
+        condition.entity_predicate_param = effectId.toString();
+        return condition;
+    }
 
     public static final SpellSchool airWizardSchool = MoreSpellSchools.AIR;
     public static final SpellSchool earthWizardSchool = MoreSpellSchools.EARTH;

@@ -14,7 +14,7 @@
     "visuals": {
       "particles": [
         {
-          "id": "spell_engine:zone/effect_480",
+          "id": "spell_engine:area_effect_480",
           "appearance": {
             "color": 1250688959,
             "scale_with": "RANGE"

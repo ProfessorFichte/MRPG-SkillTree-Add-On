@@ -5,7 +5,9 @@ import net.minecraft.util.Identifier;
 import net.spell_engine.api.datagen.SpellBuilder;
 import net.spell_engine.api.render.LightEmission;
 import net.spell_engine.api.spell.Spell;
+import net.spell_engine.api.spell.fx.Easing;
 import net.spell_engine.api.spell.fx.Fx;
+import net.spell_engine.api.spell.fx.ModelEffectBuilder;
 import net.spell_engine.api.spell.fx.ParticleGroup;
 import net.spell_engine.api.spell.fx.ParticleGroupBuilder;
 import net.spell_engine.api.spell.fx.Sound;
@@ -416,8 +418,10 @@ public class BardSkillSpells {
         cloud.volume.area.vertical_range_multiplier = 1.5F;
         cloud.impact_tick_interval = 10;
         cloud.time_to_live_seconds = 6;
+        cloud.despawn_ticks = 10;
         cloud.client_data = new Spell.Delivery.Cloud.ClientData();
         cloud.client_data.light_level = 0;
+        var foam = Color.from(0xffc933);
         cloud.client_data.particles = List.of(
                 ParticleGroupBuilder.magic(SpellEngineParticles.magic_spark, ParticleGroup.Motion.STATIC)
                         .color(Color.ELECTRIC.toRGBA())
@@ -426,7 +430,7 @@ public class BardSkillSpells {
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)
                                 .extent(4F)),
                 ParticleGroupBuilder.magic(SpellEngineParticles.smoke_medium, ParticleGroup.Motion.STATIC)
-                        .color(Color.ELECTRIC.toRGBA())
+                        .color(foam.toRGBA())
                         .batch(b -> b.shape(ParticleGroup.Shape.CIRCLE)
                                 .count(20F).speed(0.05F, 0.1F)
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)
@@ -436,8 +440,24 @@ public class BardSkillSpells {
                         .batch(b -> b.shape(ParticleGroup.Shape.CIRCLE)
                                 .count(20F).speed(0.05F, 0.1F)
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)
-                                .extent(3.5F))
-
+                                .extent(3.5F)),
+                ParticleGroupBuilder.magic(SpellEngineParticles.smoke_medium, ParticleGroup.Motion.FLOAT)
+                        .color(foam.alpha(0.8F).toRGBA())
+                        .batch(ParticleGroupBuilder.Batches.cloud(0.5F, 0.05F))
+        );
+        int fadeOutStart = (int) (cloud.time_to_live_seconds * 20);
+        int fadeOutEnd = fadeOutStart + cloud.despawn_ticks;
+        cloud.client_data.model_fx = List.of(
+                ModelEffectBuilder.create("mrpgc_skill_tree:spell_effect/jolly_time")
+                        .light(LightEmission.NONE)
+                        .positioning(0F)
+                        .initialTranslateY(1F)
+                        .scaleIn(0, 20, Easing.EASE_OUT_QUAD)
+                        .rotate(0, 1440F, 0, 0, 20, Easing.EASE_OUT_QUAD)
+                        .rotate(0, 360F, 0, 20, fadeOutStart, Easing.LINEAR)
+                        .rotate(0, 1080F, 0, fadeOutStart, fadeOutEnd, Easing.EASE_IN_QUAD)
+                        .scaleOut(fadeOutStart, fadeOutEnd, Easing.EASE_IN_QUAD)
+                        .build()
         );
         spell.deliver.clouds = List.of(cloud);
 

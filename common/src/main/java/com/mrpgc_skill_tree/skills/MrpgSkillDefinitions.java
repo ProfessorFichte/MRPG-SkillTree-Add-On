@@ -177,7 +177,8 @@ public class MrpgSkillDefinitions {
     public static final Entry AIR_TIER_2_PASSIVE_2 = add(passiveSpell(AirSkillSpells.air_tier_2_passive_2).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_3_PASSIVE_1 = add(passiveSpell(AirSkillSpells.air_tier_3_passive_1).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_3_PASSIVE_2 = add(passiveSpell(AirSkillSpells.air_tier_3_passive_2).require(ELEMENTAL_WIZARDS));
-    public static final Entry AIR_TIER_2_SPELL_2_ROOT = add(modifierSpell(AirSkillSpells.air_tier_2_spell_2_root).require(ELEMENTAL_WIZARDS));
+    public static final Entry AIR_TIER_2_SPELL_2_ROOT = add(modifierSpell(AirSkillSpells.air_tier_2_spell_2_root)
+            .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "wind_twister"))).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_2_SPELL_2_MODIFIER_1 = add(modifierSpell(AirSkillSpells.air_tier_2_spell_2_modifier_1).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_2_SPELL_2_MODIFIER_2 = add(modifierSpell(AirSkillSpells.air_tier_2_spell_2_modifier_2).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_3_SPELL_2_ROOT = add(modifierSpell(AirSkillSpells.air_tier_3_spell_2_root).require(ELEMENTAL_WIZARDS));
@@ -270,9 +271,12 @@ public class MrpgSkillDefinitions {
     public static final Entry WATER_TIER_2_SPELL_1_MODIFIER_2 = add(modifierSpell(WaterSkillSpells.water_tier_2_spell_1_modifier_2).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_4_SPELL_2_ROOT = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_2_root).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_4_SPELL_2_MODIFIER_1 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_2_modifier_1).require(ELEMENTAL_WIZARDS));
-    public static final Entry WATER_TIER_4_SPELL_2_MODIFIER_2 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_2_modifier_2).require(ELEMENTAL_WIZARDS));
-    public static final Entry WATER_TIER_4_SPELL_1_ROOT = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_root).require(ELEMENTAL_WIZARDS));
-    public static final Entry WATER_TIER_4_SPELL_1_MODIFIER_1 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_modifier_1).require(ELEMENTAL_WIZARDS));
+    public static final Entry WATER_TIER_4_SPELL_2_MODIFIER_2 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_2_modifier_2)
+            .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "aqua_healing_rain"))).require(ELEMENTAL_WIZARDS));
+    public static final Entry WATER_TIER_4_SPELL_1_ROOT = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_root)
+            .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "aqua_tidal_wave"))).require(ELEMENTAL_WIZARDS));
+    public static final Entry WATER_TIER_4_SPELL_1_MODIFIER_1 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_modifier_1)
+            .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "aqua_tidal_wave"))).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_4_SPELL_1_MODIFIER_2 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_modifier_2).require(ELEMENTAL_WIZARDS));
     ///BERSERKER
     public static final Entry BERSERKER_ROOT = add(
@@ -440,9 +444,12 @@ public class MrpgSkillDefinitions {
     public static final Entry DEADEYE_TIER_2_SPELL_1_ROOT = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_2_spell_1_root).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_2_SPELL_1_MODIFIER_1 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_2_spell_1_modifier_1).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_2_SPELL_1_MODIFIER_2 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_2_spell_1_modifier_2).require(ARCHERS_EXPANSION));
-    public static final Entry DEADEYE_TIER_3_SPELL_1_ROOT = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_1_root).require(ARCHERS_EXPANSION));
-    public static final Entry DEADEYE_TIER_3_SPELL_1_MODIFIER_1 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_1_modifier_1).require(ARCHERS_EXPANSION));
-    public static final Entry DEADEYE_TIER_3_SPELL_1_MODIFIER_2 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_1_modifier_2).require(ARCHERS_EXPANSION));
+    public static final Entry DEADEYE_TIER_3_SPELL_1_ROOT = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_1_root)
+            .withIcon(Icon.spell(Identifier.of("archers_expansion", "venom_cask"))).require(ARCHERS_EXPANSION));
+    public static final Entry DEADEYE_TIER_3_SPELL_1_MODIFIER_1 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_1_modifier_1)
+            .withIcon(Icon.spell(Identifier.of("archers_expansion", "venom_cask"))).require(ARCHERS_EXPANSION));
+    public static final Entry DEADEYE_TIER_3_SPELL_1_MODIFIER_2 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_1_modifier_2)
+            .withIcon(Icon.spell(Identifier.of("archers_expansion", "venom_cask"))).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_3_SPELL_2_ROOT = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_2_root).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_3_SPELL_2_MODIFIER_1 = add(modifierSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_2_modifier_1).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_3_SPELL_2_MODIFIER_2 = add(passiveSpell(DeadeyeSkillSpells.deadeye_tier_3_spell_2_modifier_2)
@@ -485,7 +492,8 @@ public class MrpgSkillDefinitions {
     public static final Entry TUNDRA_HUNTER_TIER_2_SPELL_1_MODIFIER_2 = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_2_spell_1_modifier_2).require(ARCHERS_EXPANSION));
     public static final Entry TUNDRA_HUNTER_TIER_2_SPELL_2_ROOT = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_2_spell_2_root).require(ARCHERS_EXPANSION));
     public static final Entry TUNDRA_HUNTER_TIER_2_SPELL_2_MODIFIER_1 = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_2_spell_2_modifier_1).require(ARCHERS_EXPANSION));
-    public static final Entry TUNDRA_HUNTER_TIER_2_SPELL_2_MODIFIER_2 = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_2_spell_2_modifier_2).require(ARCHERS_EXPANSION));
+    public static final Entry TUNDRA_HUNTER_TIER_2_SPELL_2_MODIFIER_2 = add(passiveSpell(TundraHunterSkillSpells.tundra_hunter_tier_2_spell_2_modifier_2)
+            .withIcon(Icon.spell(Identifier.of("archers_expansion", "frozen_shot"))).require(ARCHERS_EXPANSION));
     public static final Entry TUNDRA_HUNTER_TIER_3_SPELL_1_ROOT = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_3_spell_1_root).require(ARCHERS_EXPANSION));
     public static final Entry TUNDRA_HUNTER_TIER_3_SPELL_1_MODIFIER_1 = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_3_spell_1_modifier_1).require(ARCHERS_EXPANSION));
     public static final Entry TUNDRA_HUNTER_TIER_3_SPELL_1_MODIFIER_2 = add(modifierSpell(TundraHunterSkillSpells.tundra_hunter_tier_3_spell_1_modifier_2).require(ARCHERS_EXPANSION));
@@ -569,9 +577,10 @@ public class MrpgSkillDefinitions {
                     Icon.item("forcemaster_rpg:iron_knuckle"))
             .withConditionalAttribute("minecraft:generic.attack_damage", null, 0.05,
                     "forcemaster_rpg:knuckles", "modifier_condition.mrpgc_skill_tree.knuckles").require(FORCEMASTER));
-    public static final Entry WEAPON_KNUCKLE_MODIFIER_1 = addWeapon(modifierSpell(MrpgWeaponSkills.weapon_knuckle_modifier_1).require(FORCEMASTER));
+    public static final Entry WEAPON_KNUCKLE_MODIFIER_1 = addWeapon(modifierSpell(MrpgWeaponSkills.weapon_knuckle_modifier_1)
+            .withIcon(Icon.spell(Identifier.of("mrpg_lib", "burstcrack"))).require(FORCEMASTER));
     public static final Entry WEAPON_KNUCKLE_MODIFIER_2 = addWeapon(passiveSpell(MrpgWeaponSkills.weapon_knuckle_modifier_2)
-            .withIcon(Icon.spell(Identifier.of("forcemaster_rpg", "burstcrack"))).require(FORCEMASTER));
+            .withIcon(Icon.spell(Identifier.of("mrpg_lib", "burstcrack"))).require(FORCEMASTER));
 
     public static final Entry WEAPON_BERSERKER_AXE_ROOT = addWeapon(
             Entry.conditionalAttribute("weapon_berserker_axe_root", "Berserker Axe Specialisation", null,

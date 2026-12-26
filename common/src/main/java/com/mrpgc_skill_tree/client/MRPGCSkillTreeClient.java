@@ -1,6 +1,7 @@
 package com.mrpgc_skill_tree.client;
 
 import com.mrpgc_skill_tree.client.effect.EyeofTheStormRenderer;
+import com.mrpgc_skill_tree.client.effect.MelodicProtectionRenderer;
 import com.mrpgc_skill_tree.effect.MrpgSkillEffects;
 import com.mrpgc_skill_tree.skills.MrpgSkillDefinitions;
 import com.mrpgc_skill_tree.skills.MrpgSkillSpells;
@@ -266,6 +267,8 @@ public class MRPGCSkillTreeClient {
                                         .count(5F).speed(0.1F, 0.15F).extent(0.2F).invert(true))
                 )
         );
+        /// BARD EFFECTS
+        CustomModelStatusEffect.register(MrpgSkillEffects.MELODIC_PROTECTION.effect, new MelodicProtectionRenderer());
         /// WAR ARCHER EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.LAST_STAND.effect,

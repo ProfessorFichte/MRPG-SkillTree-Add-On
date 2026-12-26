@@ -206,7 +206,8 @@ public class AirSkillSpells {
         // so it is baked into the description instead of resolved at render time. `bakedPercent`
         // doubles the `%`: the lang value goes through `I18n.translate` -> `String.format`.
         var description = "Air spell impacts on targets below " + TooltipTokens.bakedPercent(healthThreshold)
-                + " makes the target more vulnerable to spell crits for {effect_duration} sec.";
+                + " makes the target more vulnerable to spell crits, increasing crit chance by "
+                + java.lang.String.format(java.util.Locale.ROOT, "%.1f", MrpgSkillEffects.EYE_OF_THE_STORM_CRIT_CHANCE * 100F) + "%% for {effect_duration} sec.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.airWizardSchool;
         spell.range = 0;

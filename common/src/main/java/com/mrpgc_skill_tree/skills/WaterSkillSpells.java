@@ -375,7 +375,7 @@ public class WaterSkillSpells {
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
         spell.release.visuals = Fx.Visuals.of(
-                ParticleGroupBuilder.of(SpellEngineParticles.area_effect_480.texture().id())
+                ParticleGroupBuilder.of(SpellEngineParticles.area_effect_480)
                         .color(WATER_SPELL_COLOR.alpha(0.75F))
                         .scaleWith(Fx.ScaleWith.RANGE)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)

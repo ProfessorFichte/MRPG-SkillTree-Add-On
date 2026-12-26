@@ -60,7 +60,7 @@
             }
           },
           {
-            "id": "berserker_rpg:rage_particle",
+            "id": "mrpg_lib:rage_particle",
             "appearance": {},
             "batch": {
               "count": 10.0,
