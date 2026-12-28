@@ -35,7 +35,6 @@ public class EarthSkillSpells {
     }
 
     public static final Color EARTH_SPELL_COLOR = new Color(255.0F, 165.0F, 0.0F);
-    ///EARTH MODIFIERS
     public static final MrpgSkillSpells.Entry earth_tier_2_spell_1_root = add(MrpgSkillsCommon.lingerRoot(
             MrpgSkillSpells.Category.EARTH, MrpgSkillSpells.earthWizardSchool,
             "earth_tier_2_spell_1_root", "elemental_wizards_rpg:terra_stone_flesh", "Stone Flesh", 2F));
@@ -164,7 +163,6 @@ public class EarthSkillSpells {
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.EARTH));
     }
-    ///EARTH PASSIVES
     public static final MrpgSkillSpells.Entry earth_tier_1_passive_1 = add(earth_tier_1_passive_1());
     private static MrpgSkillSpells.Entry earth_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "earth_tier_1_passive_1");

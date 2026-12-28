@@ -30,7 +30,6 @@ public class BardSkillSpells {
         return entry;
     }
 
-    /// MAGICAL BALLAD
     public static final MrpgSkillSpells.Entry bard_tier_2_spell_1_root = add(MrpgSkillsCommon.reachRoot(
             MrpgSkillSpells.Category.BARD, MrpgSkillSpells.bardSchool,
             "bard_tier_2_spell_1_root", "bards_rpg:magical_ballad", "Magical Ballad", 5));
@@ -66,7 +65,6 @@ public class BardSkillSpells {
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
 
-    /// VICIOUS MOCKERY
     public static final MrpgSkillSpells.Entry bard_tier_2_spell_2_root = add(MrpgSkillsCommon.lingerRoot(
             MrpgSkillSpells.Category.BARD, MrpgSkillSpells.bardSchool,
             "bard_tier_2_spell_2_root", "bards_rpg:vicious_mockery", "Vicious Mockery", 2F));
@@ -106,7 +104,6 @@ public class BardSkillSpells {
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
 
-    /// ENCORE
     public static final MrpgSkillSpells.Entry bard_tier_3_spell_1_root = add(MrpgSkillsCommon.radiusRoot(
             MrpgSkillSpells.Category.BARD, MrpgSkillSpells.bardSchool,
             "bard_tier_3_spell_1_root", "bards_rpg:encore", "Encore", 2F));
@@ -163,7 +160,6 @@ public class BardSkillSpells {
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
 
-    /// WARDEN'S PAEAN
     public static final MrpgSkillSpells.Entry bard_tier_3_spell_2_root = add(MrpgSkillsCommon.lingerRoot(
             MrpgSkillSpells.Category.BARD, MrpgSkillSpells.bardSchool,
             "bard_tier_3_spell_2_root", "bards_rpg:wardens_paean", "Warden's Paean", 2F));
@@ -211,7 +207,6 @@ public class BardSkillSpells {
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
 
-    /// ARMY'S PAEON
     public static final MrpgSkillSpells.Entry bard_tier_4_spell_1_root = add(MrpgSkillsCommon.cooldownRoot(
             MrpgSkillSpells.Category.BARD, MrpgSkillSpells.bardSchool,
             "bard_tier_4_spell_1_root", "bards_rpg:armys_paeon", "Army's Paeon", 3F));
@@ -266,7 +261,6 @@ public class BardSkillSpells {
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
 
-    /// CRESCENDO
     public static final MrpgSkillSpells.Entry bard_tier_4_spell_2_root = add(MrpgSkillsCommon.reachRoot(
             MrpgSkillSpells.Category.BARD, MrpgSkillSpells.bardSchool,
             "bard_tier_4_spell_2_root", "bards_rpg:crescendo", "Crescendo", 5F));
@@ -335,7 +329,6 @@ public class BardSkillSpells {
         return trigger;
     }
 
-    /// BARD PASSIVES
     public static final MrpgSkillSpells.Entry bard_tier_1_passive_1 = add(bard_tier_1_passive_1());
     private static MrpgSkillSpells.Entry bard_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "bard_tier_1_passive_1");

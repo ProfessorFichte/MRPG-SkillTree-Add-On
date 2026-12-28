@@ -10,7 +10,6 @@ public class WitcherSkillSpells {
         all.add(entry);
         return entry;
     }
-    /// SIGN ROOTS
     public static final MrpgSkillSpells.Entry sign_tier_spell_2_root_1 = add(MrpgSkillsCommon.critRoot(
             MrpgSkillSpells.Category.WITCHER, MrpgSkillSpells.witcherSignSchool,
             "sign_tier_spell_2_root_1", "witcher_rpg:igni", "Igni", 0.05F));
@@ -31,7 +30,6 @@ public class WitcherSkillSpells {
             "sign_tier_spell_4_root_2", "witcher_rpg:aard_sweep", "Aard Sweep", 1F));
 
 
-    /// FENCING ROOTS
     public static final MrpgSkillSpells.Entry fencing_tier_spell_2_root_1 = add(MrpgSkillsCommon.critRoot(
             MrpgSkillSpells.Category.WITCHER, MrpgSkillSpells.witcherFencingSchool,
             "fencing_tier_spell_2_root_1", "witcher_rpg:fast_attack", "Fast Attacks", 0.05F));

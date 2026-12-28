@@ -228,7 +228,6 @@ public class WaterSkillSpells {
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.WATER));
     }
-    ///WATER PASSIVES
     public static final MrpgSkillSpells.Entry water_tier_1_passive_2 = add(water_tier_1_passive_2());
     private static MrpgSkillSpells.Entry water_tier_1_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "water_tier_1_passive_2");

@@ -142,7 +142,6 @@ public class MrpgSkillDefinitions {
         );
     }
 
-    ///AIR WIZARD
     public static final Entry AIR_ROOT = add(
             Entry.attribute("air_root",
                     "Path of Air",
@@ -188,7 +187,6 @@ public class MrpgSkillDefinitions {
     public static final Entry AIR_TIER_4_SPELL_2_MODIFIER_1 = add(modifierSpell(AirSkillSpells.air_tier_4_spell_2_modifier_1).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_4_SPELL_2_MODIFIER_2 = add(modifierSpell(AirSkillSpells.air_tier_4_spell_2_modifier_2).require(ELEMENTAL_WIZARDS));
 
-    ///EARTH WIZARD
     public static final Entry EARTH_ROOT = add(
             Entry.attribute("earth_root",
                     "Path of Earth",
@@ -230,7 +228,6 @@ public class MrpgSkillDefinitions {
     public static final Entry EARTH_TIER_4_SPELL_2_ROOT = add(modifierSpell(EarthSkillSpells.earth_tier_4_spell_2_root).require(ELEMENTAL_WIZARDS));
     public static final Entry EARTH_TIER_4_SPELL_2_MODIFIER_1 = add(modifierSpell(EarthSkillSpells.earth_tier_4_spell_2_modifier_1).require(ELEMENTAL_WIZARDS));
     public static final Entry EARTH_TIER_4_SPELL_2_MODIFIER_2 = add(modifierSpell(EarthSkillSpells.earth_tier_4_spell_2_modifier_2).require(ELEMENTAL_WIZARDS));
-    ///WATER WIZARD
     public static final Entry WATER_ROOT = add(
             Entry.attribute("water_root",
                     "Path of Water",
@@ -278,7 +275,6 @@ public class MrpgSkillDefinitions {
     public static final Entry WATER_TIER_4_SPELL_1_MODIFIER_1 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_modifier_1)
             .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "aqua_tidal_wave"))).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_4_SPELL_1_MODIFIER_2 = add(modifierSpell(WaterSkillSpells.water_tier_4_spell_1_modifier_2).require(ELEMENTAL_WIZARDS));
-    ///BERSERKER
     public static final Entry BERSERKER_ROOT = add(
             Entry.attribute("berserker_root",
                     "Path of the Berserker",
@@ -327,7 +323,6 @@ public class MrpgSkillDefinitions {
     public static final Entry BERSERKER_TIER_3_PASSIVE_1 = add(passiveSpell(BerserkerSkillSpells.berserker_tier_3_passive_1).require(BERSERKER));
     public static final Entry BERSERKER_TIER_3_PASSIVE_2 = add(passiveSpell(BerserkerSkillSpells.berserker_tier_3_passive_2).require(BERSERKER));
 
-    ///FORCEMASTER
     public static final Entry FORCEMASTER_ROOT = add(
             Entry.attribute("forcemaster_root",
                     "Path of the Forcemaster",
@@ -374,7 +369,6 @@ public class MrpgSkillDefinitions {
     public static final Entry FORCEMASTER_TIER_4_SPELL_1_ROOT = add(modifierSpell(ForcemasterSkillSpells.forcemaster_tier_4_spell_1_root).require(FORCEMASTER));
     public static final Entry FORCEMASTER_TIER_4_SPELL_1_MODIFIER_1 = add(modifierSpell(ForcemasterSkillSpells.forcemaster_tier_4_spell_1_modifier_1).require(FORCEMASTER));
     public static final Entry FORCEMASTER_TIER_4_SPELL_1_MODIFIER_2 = add(modifierSpell(ForcemasterSkillSpells.forcemaster_tier_4_spell_1_modifier_2).require(FORCEMASTER));
-    ///WAR ARCHER
     public static final Entry WAR_ARCHER_ROOT = add(
             Entry.attribute("war_archer_root",
                     "Path of the War Archer",
@@ -420,7 +414,6 @@ public class MrpgSkillDefinitions {
     public static final Entry WAR_ARCHER_TIER_2_PASSIVE_2 = add(passiveSpell(WarArcherSkillSpells.war_archer_tier_2_passive_2).require(ARCHERS_EXPANSION));
     public static final Entry WAR_ARCHER_TIER_3_PASSIVE_1 = add(passiveSpell(WarArcherSkillSpells.war_archer_tier_3_passive_1).require(ARCHERS_EXPANSION));
     public static final Entry WAR_ARCHER_TIER_3_PASSIVE_2 = add(passiveSpell(WarArcherSkillSpells.war_archer_tier_3_passive_2).require(ARCHERS_EXPANSION));
-    ///DEADEYE
     public static final Entry DEADEYE_ROOT = add(
             Entry.attribute("deadeye_root",
                     "Path of the Deadeye",
@@ -468,7 +461,6 @@ public class MrpgSkillDefinitions {
     public static final Entry DEADEYE_TIER_2_PASSIVE_2 = add(passiveSpell(DeadeyeSkillSpells.deadeye_tier_2_passive_2).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_3_PASSIVE_1 = add(passiveSpell(DeadeyeSkillSpells.deadeye_tier_3_passive_1).require(ARCHERS_EXPANSION));
     public static final Entry DEADEYE_TIER_3_PASSIVE_2 = add(passiveSpell(DeadeyeSkillSpells.deadeye_tier_3_passive_2).require(ARCHERS_EXPANSION));
-    ///TUNDRA HUNTER
     public static final Entry TUNDRA_HUNTER_ROOT = add(
             Entry.attribute("tundra_hunter_root",
                     "Path of the Tundra Hunter",
@@ -513,7 +505,6 @@ public class MrpgSkillDefinitions {
     public static final Entry TUNDRA_HUNTER_TIER_3_PASSIVE_1 = add(passiveSpell(TundraHunterSkillSpells.tundra_hunter_tier_3_passive_1).require(ARCHERS_EXPANSION));
     public static final Entry TUNDRA_HUNTER_TIER_3_PASSIVE_2 = add(passiveSpell(TundraHunterSkillSpells.tundra_hunter_tier_3_passive_2).require(ARCHERS_EXPANSION));
 
-    ///BARD
     public static final Entry BARD_ROOT = add(
             Entry.attribute("bard_root",
                     "Path of the Bard",
@@ -640,7 +631,6 @@ public class MrpgSkillDefinitions {
                     List.of(SpellContainers.forModifier(Identifier.of("witcher_rpg", "spell_modifiers/counterattack")))
             ).require(WITCHER));
 
-    ///WITCHER CLASS ANCHOR
     public static final Entry SIGN_ROOT = add(
             Entry.attribute("sign_root", "Path of the Witcher", null,
                     Icon.itemWithModel("spell_engine:spell_book", "witcher_rpg:item/spell_book/signs"),
@@ -664,7 +654,6 @@ public class MrpgSkillDefinitions {
                     Icon.item("witcher_rpg:steel_witcher_sword"),
                     FENCING_ROOT.attributeReward()).require(WITCHER)
     );
-    ///WITCHER SIGNS
     public static final Entry SIGN_TIER_SPELL_2_ROOT_1 = add(modifierSpell(WitcherSkillSpells.sign_tier_spell_2_root_1).require(WITCHER));
     public static final Entry SIGN_TIER_SPELL_2_MODIFIER_1 = add(
             Entry.spell("sign_tier_spell_2_modifier_1", "Molten Armor", null,
@@ -735,7 +724,6 @@ public class MrpgSkillDefinitions {
                     List.of(SpellContainers.forModifier(Identifier.of("witcher_rpg", "spell_modifiers/aard_whirlwind")))
             ).require(WITCHER));
 
-    ///WITCHER SIGN PASSIVES
     public static final Entry SIGN_TIER_1_PASSIVE_1  = add(
             Entry.spell("sign_tier_1_passive_1", "Binding Glyphs", null,
                     Icon.spell(Identifier.of("witcher_rpg", "spell_modifiers/yrden_binding_glyphs")),
@@ -767,7 +755,6 @@ public class MrpgSkillDefinitions {
                     List.of(SpellContainers.forModifier(Identifier.of("witcher_rpg", "passives/wolf_school_technique")))
             ).require(WITCHER));
 
-    ///WITCHER FENCING
     public static final Entry FENCING_TIER_SPELL_2_ROOT_1 = add(modifierSpell(WitcherSkillSpells.fencing_tier_spell_2_root_1).require(WITCHER));
     public static final Entry FENCING_TIER_SPELL_2_MODIFIER_1 = add(
             Entry.spell("fencing_tier_spell_2_modifier_1", "Precise Blows", null,
@@ -840,7 +827,6 @@ public class MrpgSkillDefinitions {
                     List.of(SpellContainers.forModifier(Identifier.of("witcher_rpg", "spell_modifiers/rend_devastating_slash")))
             ).require(WITCHER));
 
-    ///WITCHER FENCING PASSIVES
     public static final Entry FENCING_TIER_1_PASSIVE_1 = add(
             Entry.spell("fencing_tier_1_passive_1", "Crippling Strikes", null,
                     Icon.spell(Identifier.of("witcher_rpg", "passives/strong_crippling_strikes")),

@@ -322,7 +322,6 @@ public class TundraHunterSkillSpells {
                 ownerAttribute, EntityAttributeModifier.Operation.ADD_VALUE, base, coefficient));
         return entry;
     }
-    ///TUNDRA HUNTER PASSIVES
     public static final MrpgSkillSpells.Entry tundra_hunter_tier_1_passive_1 = add(tundra_hunter_tier_1_passive_1());
     private static MrpgSkillSpells.Entry tundra_hunter_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "tundra_hunter_tier_1_passive_1");
@@ -532,9 +531,7 @@ public class TundraHunterSkillSpells {
         cloud.impact_tick_interval = 10;
         cloud.time_to_live_seconds = 5;
         cloud.client_data = new Spell.Delivery.Cloud.ClientData();
-        // Raw id on purpose: MoreSpellParticles.ICE_TRAP lives in a client-only package of an
-        // undeclared dependency, and this site overrides no appearance field, so the id
-        // resolves through the same registry with the entry's own defaults intact.
+        // Raw id on purpose, MoreSpellParticles.ICE_TRAP lives in a client-only package of an undeclared dependency.
         cloud.client_data.particles = List.of(
                 ParticleGroupBuilder.of(MoreSpellParticles.ICE_TRAP)
                         .batch(b -> b.shape(ParticleGroup.Shape.PILLAR)

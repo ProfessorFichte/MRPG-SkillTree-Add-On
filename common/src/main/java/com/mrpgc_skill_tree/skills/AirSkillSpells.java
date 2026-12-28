@@ -164,7 +164,6 @@ public class AirSkillSpells {
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.AIR));
     }
-    ///AIR PASSIVES
     public static final MrpgSkillSpells.Entry air_tier_1_passive_1 = add(air_tier_1_passive_1());
     private static MrpgSkillSpells.Entry air_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "air_tier_1_passive_1");
@@ -202,9 +201,7 @@ public class AirSkillSpells {
         var effect = MrpgSkillEffects.EYE_OF_THE_STORM;
         var title = "Eye of the Storm";
         float healthThreshold = 0.3F;
-        // The threshold is a compile-time constant of this mod, not anything the spell data carries,
-        // so it is baked into the description instead of resolved at render time. `bakedPercent`
-        // doubles the `%`: the lang value goes through `I18n.translate` -> `String.format`.
+        // Baked into the description, `bakedPercent` doubles the `%` for String.format.
         var description = "Air spell impacts on targets below " + TooltipTokens.bakedPercent(healthThreshold)
                 + " makes the target more vulnerable to spell crits, increasing crit chance by "
                 + java.lang.String.format(java.util.Locale.ROOT, "%.1f", MrpgSkillEffects.EYE_OF_THE_STORM_CRIT_CHANCE * 100F) + "%% for {effect_duration} sec.";

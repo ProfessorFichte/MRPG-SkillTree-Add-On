@@ -46,18 +46,7 @@ public class MRPGCSkillTreeClient {
         }
     }
 
-    // MARK: - Shared buff particle shapes
-    //
-    // V1 held these as `ParticleBatch` prototypes and re-coloured `.copy()`s of them per effect.
-    // A `ParticleGroup` is mutable the same way, so each site now gets a freshly built one from a
-    // factory instead — same spec, no shared instance to alias.
-    //
-    // BEHAVIOUR CHANGE, deliberate: the V1 `phaseShiftParticles` prototype was re-coloured WITHOUT
-    // a `.copy()` at three sites (Impetus, Earth Bender, Calming Flow), and `BuffParticleSpawner`
-    // stores the reference it is handed — so all three ended up rendering whichever colour was
-    // assigned last (Calming Flow's blue). Each now renders the colour it was written with.
-    // `barrierParticles`, `groundSeismicParticles` and `speedParticles` all copied correctly and
-    // were never affected.
+    // Every effect needs its own particle group, BuffParticleSpawner keeps the reference it is handed.
 
     private static ParticleGroup speedParticles(long color) {
         return ParticleGroupBuilder.magic(SpellEngineParticles.magic_stripe, ParticleGroup.Motion.FLOAT)
@@ -97,7 +86,6 @@ public class MRPGCSkillTreeClient {
         final Color EARTH_SPELL_COLOR = new Color(255.0F, 165.0F, 0.0F);
         final Color WATER_SPELL_COLOR = Color.from(0x4a8bff);
 
-        /// AIR WIZARD EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.IMPETUS.effect,
                 new BuffParticleSpawner(
@@ -117,7 +105,6 @@ public class MRPGCSkillTreeClient {
                 )
         );
         CustomModelStatusEffect.register(MrpgSkillEffects.EYE_OF_THE_STORM.effect, new EyeofTheStormRenderer());
-        /// EARTH WIZARD EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.EARTH_BENDER.effect,
                 new BuffParticleSpawner(
@@ -136,7 +123,6 @@ public class MRPGCSkillTreeClient {
                         groundSeismicParticles(EARTH_SPELL_COLOR.alpha(0.5F).toRGBA())
                 ).withFrequency(10).scaleWithAmplifier(false)
         );
-        /// WATER WIZARD EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.CALMING_FLOW.effect,
                 new BuffParticleSpawner(
@@ -151,9 +137,7 @@ public class MRPGCSkillTreeClient {
                                         .count(2F).speed(0F, 0.1F))
                 )
         );
-        // NOTE: this TORRENT registration is immediately superseded by the second one further
-        // below, which registers the same effect again. Ported as authored — the duplicate is a
-        // pre-existing bug, not something to resolve as part of the particle port.
+        // Overwritten by the second TORRENT registration further below.
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.TORRENT.effect,
                 new BuffParticleSpawner(
@@ -189,7 +173,6 @@ public class MRPGCSkillTreeClient {
                                         .count(20F).speed(0.1F, 0.3F).extent(0.2F).invert(true))
                 )
         );
-        /// BERSERKER EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.UNDYING_RAGE.effect,
                 new BuffParticleSpawner(
@@ -233,7 +216,6 @@ public class MRPGCSkillTreeClient {
                         speedParticles(Color.RAGE.toRGBA())
                 )
         );
-        /// FORCEMASTER EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.SURYS_GRACE.effect,
                 new BuffParticleSpawner(
@@ -250,14 +232,12 @@ public class MRPGCSkillTreeClient {
                         speedParticles(MIGHT_COLOR.toRGBA())
                 )
         );
-        /// DEADEYE EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.LEAPING_SWIFTNESS.effect,
                 new BuffParticleSpawner(
                         speedParticles(Color.WHITE.toRGBA())
                 )
         );
-        /// TUNDRA HUNTER EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.WINTERS_CLOAK.effect,
                 new BuffParticleSpawner(
@@ -267,9 +247,7 @@ public class MRPGCSkillTreeClient {
                                         .count(5F).speed(0.1F, 0.15F).extent(0.2F).invert(true))
                 )
         );
-        /// BARD EFFECTS
         CustomModelStatusEffect.register(MrpgSkillEffects.MELODIC_PROTECTION.effect, new MelodicProtectionRenderer());
-        /// WAR ARCHER EFFECTS
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.LAST_STAND.effect,
                 new BuffParticleSpawner(

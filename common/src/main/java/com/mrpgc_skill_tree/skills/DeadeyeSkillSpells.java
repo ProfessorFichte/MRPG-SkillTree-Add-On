@@ -359,7 +359,6 @@ public class DeadeyeSkillSpells {
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.DEADEYE));
     }
     public static final Color SHADOW_COLOR = Color.from(0x00B0B0);
-    ///DEADEYE PASSIVES
     public static final MrpgSkillSpells.Entry deadeye_tier_1_passive_1 = add(deadeye_tier_1_passive_1());
     private static MrpgSkillSpells.Entry deadeye_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "deadeye_tier_1_passive_1");

@@ -240,7 +240,6 @@ public class ForcemasterSkillSpells {
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.FORCEMASTER));
     }
-    ///FORCEMASTER PASSIVES
     public static final MrpgSkillSpells.Entry forcemaster_tier_1_passive_1 = add(forcemaster_tier_1_passive_1());
     private static MrpgSkillSpells.Entry forcemaster_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "forcemaster_tier_1_passive_1");

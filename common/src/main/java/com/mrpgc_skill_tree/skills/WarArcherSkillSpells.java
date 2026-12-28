@@ -315,7 +315,6 @@ public class WarArcherSkillSpells {
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.WAR_ARCHER));
     }
-    ///WAR ARCHER PASSIVES
     public static final MrpgSkillSpells.Entry war_archer_tier_1_passive_1 = add(war_archer_tier_1_passive_1());
     private static MrpgSkillSpells.Entry war_archer_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "war_archer_tier_1_passive_1");

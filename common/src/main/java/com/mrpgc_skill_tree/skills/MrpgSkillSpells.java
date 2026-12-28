@@ -34,31 +34,18 @@ public class MrpgSkillSpells {
         }
     }
 
-    /// Registers the description values that no declarative `{...}` token can express. Every one of
-    /// this mod's former `SpellTooltip.DescriptionMutator`s became an `{effect|...}` token or a value
-    /// baked into the description at build time; these two are the only survivors, and both read a
-    /// spell's own impact coefficient as a *fraction of max health* — something the built-in
-    /// `{damage}` / `{heal}` tokens can't say, since they estimate an absolute number.
-    ///
-    /// `TooltipTokens` is server-safe; this is called from client init only because the tooltip is a
-    /// client concern.
+    // Percent of max health needs its own token, `{damage}` and `{heal}` only give absolute numbers.
     public static void registerTooltipTokens() {
-        // Both were written as `{power_multiplier}` — a real built-in token, but one that resolves
-        // only from a `Spell.Modifier.power_modifier`, which neither spell has. With nothing to
-        // replace them they rendered as the literal text `{power_multiplier}`.
+        // `{power_multiplier}` would stay in the text as it is, neither spell has a power_modifier.
         maxHealthPercent(BerserkerSkillSpells.berserker_tier_3_spell_2_modifier_1.id(),
                 Spell.Impact.Action.Type.DAMAGE);
         maxHealthPercent(ForcemasterSkillSpells.forcemaster_tier_4_spell_2_modifier_2.id(),
                 Spell.Impact.Action.Type.HEAL);
     }
 
-    /// Token used by [#maxHealthPercent]. Written into the description as a literal so the datagen'd
-    /// lang value carries it; resolved at render time by the handler below.
     static final String maxHealthPercentToken = "{max_health_percent}";
 
-    /// Resolves [#maxHealthPercentToken] to the spell's own impact coefficient, as a percentage. Read
-    /// off the live registry entry, so a datapack override of the spell is reflected. Uses `percent`,
-    /// not `bakedPercent`: the value is spliced in *after* translation, so `%` must not be doubled.
+    // Inserted after translation, so `percent` and not `bakedPercent`, the `%` must not be doubled.
     private static void maxHealthPercent(Identifier spellId, Spell.Impact.Action.Type type) {
         TooltipTokens.registerCustom(spellId, args -> {
             var spell = args.spellEntry().value();

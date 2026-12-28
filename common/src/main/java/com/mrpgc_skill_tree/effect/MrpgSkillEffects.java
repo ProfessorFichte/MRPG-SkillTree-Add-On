@@ -32,7 +32,6 @@ public class MrpgSkillEffects {
         return entry;
     }
 
-    /// AIR WIZARD EFFECTS
     public static Effects.Entry IMPETUS = add(new Effects.Entry(Identifier.of(MOD_ID, "impetus"),
             "Impetus",
             "Increases Spell Haste.",
@@ -95,7 +94,6 @@ public class MrpgSkillEffects {
                     List.of()
             )
     ));
-    /// EARTH WIZARD EFFECTS
     public static Effects.Entry EARTH_BENDER = add(new Effects.Entry(Identifier.of(MOD_ID, "earth_bender"),
             "Earth Bender",
             "Increases earth spell power.",
@@ -208,7 +206,6 @@ public class MrpgSkillEffects {
                     )
             )
     ));
-    /// WATER WIZARD EFFECTS
     public static Effects.Entry PERSISTENT_BUBBLES = add(new Effects.Entry(Identifier.of(MOD_ID, "persistent_bubbles"),
             "Persistent Bubbles",
             "Decreased movement & attack speed.",
@@ -331,7 +328,6 @@ public class MrpgSkillEffects {
                     )
             )
     ));
-    /// BERSERKER EFFECTS
     public static Effects.Entry BLIND_WITH_RAGE = add(new Effects.Entry(Identifier.of(MOD_ID, "blind_with_rage"),
             "Blind with Rage",
             "Reduces Damage Taken",
@@ -449,7 +445,6 @@ public class MrpgSkillEffects {
                     )
             )
     ));
-    /// FORCEMASTER EFFECTS
     public static Effects.Entry PUMPED_UP = add(new Effects.Entry(Identifier.of(MOD_ID, "pumped_up"),
             "Pumped Up",
             "Increased Attack Damage",
@@ -540,7 +535,6 @@ public class MrpgSkillEffects {
                     )
             )
     ));
-    /// DEADEYE EFFECTS
     public static Effects.Entry LEAPING_SWIFTNESS = add(new Effects.Entry(Identifier.of(MOD_ID, "leaping_swiftness"),
             "Leaping Swiftness",
             "Increased Movement Speed",
@@ -591,7 +585,6 @@ public class MrpgSkillEffects {
                     List.of()
             )
     ));
-    /// TUNDRA HUNTER EFFECTS
     public static Effects.Entry HUNTING_INSTINCTS = add(new Effects.Entry(Identifier.of(MOD_ID, "hunting_instincts"),
             "Hunting Instincts",
             "Increased Frost Spell Power and Ranged Damage",
@@ -677,7 +670,6 @@ public class MrpgSkillEffects {
                             ))
             )
     ));
-    /// WAR ARCHER EFFECTS
     public static Effects.Entry CHARGE_FROM_THE_FLAMES = add(new Effects.Entry(Identifier.of(MOD_ID, "charge_from_the_flames"),
             "Charge from the Flames",
             "Increased Spell Power, Ranged Attack & Attack Damage",
@@ -745,7 +737,6 @@ public class MrpgSkillEffects {
                     )
             )
     ));
-    /// BARD EFFECTS
     public static Effects.Entry SWORD_MARK = add(new Effects.Entry(Identifier.of(MOD_ID, "sword_mark"),
             "Sword Mark",
             "Increased Attack Damage",
@@ -927,7 +918,6 @@ public class MrpgSkillEffects {
         }
         Effects.register(entries, config.effects);
 
-        // The deprecated boolean overload was removed in 1.10; in 1.9 it delegated to ANY_HIT.
         RemoveOnHit.configure(SHADOWS_REFUGE.effect, RemoveOnHit.Trigger.ANY_HIT);
 
         SpellEvents.SPELL_CAST.register((args) -> {
