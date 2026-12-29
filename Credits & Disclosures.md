@@ -6,6 +6,7 @@
 | --- | --- |
 | Daedelus | Created the Skill Tree mod and inspired this add-on |
 | [GandalfHardcore](https://gandalfhardcore.itch.io/buffs-and-ability-icons-pixel-art-pack) | Some passive spell icons |
+| Tobefriend (Rocket Studio) | Created the awesome mod banner |
 
 ## Disclosures
 

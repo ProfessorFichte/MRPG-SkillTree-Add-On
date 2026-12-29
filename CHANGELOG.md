@@ -9,9 +9,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Icy Rebirth (Tundra Hunter) can now stack Frosted up to level X, so it still leads to Frozen Solid with the new frost rule of More RPG Library
 - Jolly Time now spawns a spinning beer mug floating above its zone, with foamy particles
 - Melodic Protection now shows orbiting shields around you, one per stack
+- Twister and Tidal Wave nodes now use the main spells of Elemental Wizards, which needs version 3.2.5 or newer if it is installed
+- Endless Tide is now Bigger Waves: it makes Tidal Wave and its hitbox 75% larger instead of reducing the cooldown on hit
 
 ### Fixed
 
+- Obstacle Dripstones and Sharp Dripstones now work, they never reached the stones of Terra Circle (with Elemental Wizards 3.2.5)
+- Heartseeker now deals more damage to targets below 50% and 25% health (with More RPG Library 2.9.0)
 - Fixed Reckless Rage leaving the player at exactly 0 health when its cost matched the remaining health
 - Sound effects are now mono and 48 kHz, so they come from the right direction and get quieter with distance like vanilla sounds
 
