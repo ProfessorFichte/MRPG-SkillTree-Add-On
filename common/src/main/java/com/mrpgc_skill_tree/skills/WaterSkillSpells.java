@@ -558,29 +558,18 @@ public class WaterSkillSpells {
     }
     public static final MrpgSkillSpells.Entry water_tier_4_spell_1_root = add(MrpgSkillsCommon.powerRoot(
             MrpgSkillSpells.Category.WATER, MrpgSkillSpells.waterWizardSchool,
-            "water_tier_4_spell_1_root", "elemental_wizards_rpg:helper/aqua_tidal_wave_impact", "Tidal Wave", 0.1F));
+            "water_tier_4_spell_1_root", "elemental_wizards_rpg:aqua_tidal_wave", "Tidal Wave", 0.1F));
     public static final MrpgSkillSpells.Entry water_tier_4_spell_1_modifier_1 = add(water_tier_4_spell_1_modifier_1());
     private static MrpgSkillSpells.Entry water_tier_4_spell_1_modifier_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "water_tier_4_spell_1_modifier_1");
-        var title = "Endless Tide";
-        var description = "Tidal Wave impacts reduce its cooldown by 1 sec.";
+        var title = "Bigger Waves";
+        var description = "Tidal Wave is 75%% larger.";
         var spell = SpellBuilder.createSpellModifier();
         spell.school = MrpgSkillSpells.waterWizardSchool;
 
         var modifier = new Spell.Modifier();
-        modifier.spell_pattern = "elemental_wizards_rpg:helper/aqua_tidal_wave_impact";
-        modifier.mutate_impacts = Spell.Modifier.ImpactListModifier.APPEND;
-
-        var cooldownImpact = new Spell.Impact();
-        cooldownImpact.action = new Spell.Impact.Action();
-        cooldownImpact.action.apply_to_caster = true;
-        cooldownImpact.action.type = Spell.Impact.Action.Type.COOLDOWN;
-        cooldownImpact.action.cooldown = new Spell.Impact.Action.Cooldown();
-        cooldownImpact.action.cooldown.actives = new Spell.Impact.Action.Cooldown.Modify();
-        cooldownImpact.action.cooldown.actives.id = "elemental_wizards_rpg:aqua_tidal_wave";
-        cooldownImpact.action.cooldown.actives.duration_add = -20F;
-        cooldownImpact.action.cooldown.actives.duration_multiplier = 1F;
-        modifier.impacts = List.of(cooldownImpact);
+        modifier.spell_pattern = "elemental_wizards_rpg:aqua_tidal_wave";
+        modifier.projectile_scale_multiply = 0.75F;
         spell.modifiers = List.of(modifier);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.WATER));

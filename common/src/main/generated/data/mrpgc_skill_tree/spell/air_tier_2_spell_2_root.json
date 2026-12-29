@@ -5,7 +5,7 @@
   "type": "MODIFIER",
   "modifiers": [
     {
-      "spell_pattern": "elemental_wizards_rpg:helper/wind_twister_impact",
+      "spell_pattern": "elemental_wizards_rpg:wind_twister",
       "power_modifier": {
         "power_multiplier": 0.1
       }

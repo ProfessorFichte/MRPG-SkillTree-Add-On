@@ -70,5 +70,12 @@ versionRange = "[${ranged_weapon_api_version},)"
 ordering = "AFTER"
 side = "BOTH"
 
+[[dependencies.mrpgc_skill_tree]]
+modId = "elemental_wizards_rpg"
+type = "optional"
+versionRange = "[3.2.5,)"
+ordering = "NONE"
+side = "BOTH"
+
 [[mixins]]
 config = "mrpgc-skill-tree-add-on.mixins.json"

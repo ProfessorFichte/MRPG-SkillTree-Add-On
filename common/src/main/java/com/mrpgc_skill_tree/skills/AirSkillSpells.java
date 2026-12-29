@@ -414,7 +414,7 @@ public class AirSkillSpells {
     }
     public static final MrpgSkillSpells.Entry air_tier_2_spell_2_root = add(MrpgSkillsCommon.powerRoot(
             MrpgSkillSpells.Category.AIR, MrpgSkillSpells.airWizardSchool,
-            "air_tier_2_spell_2_root", "elemental_wizards_rpg:helper/wind_twister_impact", "Twister", 0.1F));
+            "air_tier_2_spell_2_root", "elemental_wizards_rpg:wind_twister", "Twister", 0.1F));
     public static final MrpgSkillSpells.Entry air_tier_2_spell_2_modifier_1 = add(air_tier_2_spell_2_modifier_1());
     private static MrpgSkillSpells.Entry air_tier_2_spell_2_modifier_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "air_tier_2_spell_2_modifier_1");

@@ -39,6 +39,9 @@
 		"skill_tree_rpgs": ">=${skill_tree_version}",
 		"ranged_weapon_api": ">=${ranged_weapon_api_version}"
 	},
+	"breaks": {
+		"elemental_wizards_rpg": "<3.2.5"
+	},
 	"custom": {
 		"modmenu": {
 			"links": {
