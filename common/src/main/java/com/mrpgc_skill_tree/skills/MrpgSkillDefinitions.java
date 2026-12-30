@@ -160,8 +160,7 @@ public class MrpgSkillDefinitions {
                     AIR_ROOT.attributeReward()).require(ELEMENTAL_WIZARDS)
     );
     public static final Entry AIR_TIER_2_SPELL_1_ROOT = add(modifierSpell(AirSkillSpells.air_tier_2_spell_1_root).require(ELEMENTAL_WIZARDS));
-    public static final Entry AIR_TIER_2_SPELL_1_MODIFIER_1 = add(passiveSpell(AirSkillSpells.air_tier_2_spell_1_modifier_1)
-            .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "wind_aeroblast")))
+    public static final Entry AIR_TIER_2_SPELL_1_MODIFIER_1 = add(modifierSpell(AirSkillSpells.air_tier_2_spell_1_modifier_1)
             .require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_2_SPELL_1_MODIFIER_2 = add(modifierSpell(AirSkillSpells.air_tier_2_spell_1_modifier_2).require(ELEMENTAL_WIZARDS));
     public static final Entry AIR_TIER_3_SPELL_1_ROOT = add(modifierSpell(AirSkillSpells.air_tier_3_spell_1_root).require(ELEMENTAL_WIZARDS));
@@ -247,8 +246,7 @@ public class MrpgSkillDefinitions {
     );
     public static final Entry WATER_TIER_2_SPELL_2_ROOT = add(modifierSpell(WaterSkillSpells.water_tier_2_spell_2_root).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_2_SPELL_2_MODIFIER_1 = add(modifierSpell(WaterSkillSpells.water_tier_2_spell_2_modifier_1).require(ELEMENTAL_WIZARDS));
-    public static final Entry WATER_TIER_2_SPELL_2_MODIFIER_2 = add(passiveSpell(WaterSkillSpells.water_tier_2_spell_2_modifier_2)
-            .withIcon(Icon.spell(Identifier.of("elemental_wizards_rpg", "aqua_bubble_beam"))).require(ELEMENTAL_WIZARDS));
+    public static final Entry WATER_TIER_2_SPELL_2_MODIFIER_2 = add(modifierSpell(WaterSkillSpells.water_tier_2_spell_2_modifier_2).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_3_SPELL_2_ROOT = add(modifierSpell(WaterSkillSpells.water_tier_3_spell_2_root).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_3_SPELL_2_MODIFIER_1 = add(modifierSpell(WaterSkillSpells.water_tier_3_spell_2_modifier_1).require(ELEMENTAL_WIZARDS));
     public static final Entry WATER_TIER_3_SPELL_2_MODIFIER_2 = add(passiveSpell(WaterSkillSpells.water_tier_3_spell_2_modifier_2)

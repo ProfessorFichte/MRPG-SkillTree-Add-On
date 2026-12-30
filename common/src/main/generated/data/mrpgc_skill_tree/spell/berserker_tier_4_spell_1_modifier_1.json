@@ -19,7 +19,7 @@
           "id": "berserker_rpg:northerners_guillotine"
         },
         "impact": {
-          "impact_type": "DAMAGE"
+          "impact_type": "CUSTOM"
         }
       }
     ]

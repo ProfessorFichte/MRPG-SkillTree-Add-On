@@ -428,13 +428,12 @@ public class TundraHunterSkillSpells {
     private static MrpgSkillSpells.Entry tundra_hunter_tier_2_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "tundra_hunter_tier_2_passive_1");
         var title = "Winter's Cloak";
-        var description = "When rolling you have {trigger_chance_1} chance to freeze enemies solid that hit you for {effect_duration} sec.";
+        var description = "Upon rolling, enemies that hit you within the next {stash_duration} sec are frozen solid for {effect_duration} sec.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.tundraHunterSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.35F;
         spell.passive.triggers = List.of(trigger);
 
         var effect = MrpgSkillEffects.WINTERS_CLOAK;
@@ -460,20 +459,21 @@ public class TundraHunterSkillSpells {
         impact.sound = new Sound(MrpgSkillSounds.winters_cloak_freeze.id());
         spell.impacts = List.of(impact);
 
+        SpellBuilder.Cost.cooldown(spell, 15F);
+
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.TUNDRA_HUNTER));
     }
     public static final MrpgSkillSpells.Entry tundra_hunter_tier_2_passive_2 = add(tundra_hunter_tier_2_passive_2());
     private static MrpgSkillSpells.Entry tundra_hunter_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "tundra_hunter_tier_2_passive_2");
         var title = "Terrain Mastery";
-        var description = "When rolling you have a {trigger_chance} chance to stay immune from harmful effects for {effect_duration} sec.";
+        var description = "Upon rolling, you are immune to harmful effects for {effect_duration} sec.";
         var spell = SpellBuilder.createSpellPassive();
         var effect = MrpgSkillEffects.TERRAIN_MASTERY;
         spell.school = MrpgSkillSpells.tundraHunterSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.3F;
         spell.passive.triggers = List.of(trigger);
 
         var impact = SpellBuilder.Impacts.effectSet(effect.id.toString(),3,0);
@@ -484,9 +484,7 @@ public class TundraHunterSkillSpells {
                                 .count(20).speed(0.25F, 0.3F)));
         spell.impacts = List.of(impact);
 
-
-        spell.passive.triggers = List.of(trigger);
-
+        SpellBuilder.Cost.cooldown(spell, 10F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.TUNDRA_HUNTER));
     }
@@ -494,7 +492,7 @@ public class TundraHunterSkillSpells {
     private static MrpgSkillSpells.Entry tundra_hunter_tier_3_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "tundra_hunter_tier_3_passive_1");
         var title = "Icy Rebirth";
-        var description = "When killing targets you have a {trigger_chance_1} chance to spawn icicles on the ground for {cloud_duration}, dealing {damage} damage.";
+        var description = "Killing a target spawns icicles on the ground for {cloud_duration} sec, dealing {damage} damage.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.tundraHunterSchool;
         spell.range = 0;
@@ -503,10 +501,8 @@ public class TundraHunterSkillSpells {
 
         Spell.TargetCondition deadCondition = SpellBuilder.TargetConditions.dead();
         Spell.Trigger arrowTrigger = SpellBuilder.Triggers.rangedAttackImpact();
-        arrowTrigger.chance = 0.35F;
         arrowTrigger.target_conditions = List.of(deadCondition);
         Spell.Trigger skillTrigger = new Spell.Trigger();
-        skillTrigger.chance = 0.35F;
         skillTrigger.type = net.spell_engine.api.spell.Spell.Trigger.Type.SPELL_IMPACT_SPECIFIC;
         skillTrigger.spell = new Spell.Trigger.SpellCondition();
         skillTrigger.spell.school = MrpgSkillSpells.tundraHunterSchool.id.toString();
@@ -549,6 +545,8 @@ public class TundraHunterSkillSpells {
                                 .count(25).speed(0.1F, 0.3F)));
         damage.sound = new Sound(SpellEngineSounds.GENERIC_FROST_IMPACT.id());
         spell.impacts = List.of(impact,damage);
+
+        SpellBuilder.Cost.cooldown(spell, 5F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.TUNDRA_HUNTER));
     }

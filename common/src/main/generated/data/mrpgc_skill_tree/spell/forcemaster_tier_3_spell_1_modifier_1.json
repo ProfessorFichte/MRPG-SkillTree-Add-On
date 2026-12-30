@@ -9,13 +9,10 @@
   "passive": {
     "triggers": [
       {
-        "type": "SPELL_IMPACT_SPECIFIC",
+        "type": "MELEE_IMPACT",
         "chance": 0.25,
         "spell": {
           "id": "forcemaster_rpg:belial_smashing"
-        },
-        "impact": {
-          "impact_type": "DAMAGE"
         }
       }
     ]

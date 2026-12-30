@@ -112,20 +112,19 @@ public class BardSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "bard_tier_3_spell_1_modifier_1");
         var title = "Radiant Encore";
         var effect = MrpgSkillEffects.RADIANT_ENCORE;
-        var description = "Casting Encore has {trigger_chance} chance to make your next spell an instant cast.";
+        var description = "Casting Encore turns your next spell cast instant, within the next {stash_duration} sec.";
         var spell = MrpgSkillSpells.createModifierAlikePassiveSpell();
         spell.school = MrpgSkillSpells.bardSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.specificSpellCast("bards_rpg:encore");
-        trigger.chance = 0.25F;
         spell.passive.triggers = List.of(trigger);
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        var impact = SpellBuilder.Impacts.effectAdd(effect.id.toString(), 4, 0, 0);
-        impact.action.apply_to_caster = true;
-        spell.impacts = List.of(impact);
+        SpellBuilder.Deliver.stash(spell, effect.id.toString(), 5F, SpellBuilder.Triggers.activeSpellCast());
+
+        SpellBuilder.Cost.cooldown(spell, 20F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
@@ -133,20 +132,20 @@ public class BardSkillSpells {
     private static MrpgSkillSpells.Entry bard_tier_3_spell_1_modifier_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "bard_tier_3_spell_1_modifier_2");
         var title = "Refreshing Replay";
-        var description = "Casting Encore has {trigger_chance} chance to heal yourself and nearby allies for {heal} of their max health.";
+        float healRatio = 0.15F;
+        var description = "Casting Encore heals yourself and nearby allies for " + TooltipTokens.bakedPercent(healRatio) + " of their max health.";
         var spell = MrpgSkillSpells.createModifierAlikePassiveSpell();
         spell.school = MrpgSkillSpells.bardSchool;
         spell.range = 8;
 
         var trigger = SpellBuilder.Triggers.specificSpellCast("bards_rpg:encore");
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.target.type = Spell.Target.Type.AREA;
         spell.target.area = new Spell.Target.Area();
         spell.target.area.include_caster = true;
 
-        var heal = SpellBuilder.Impacts.heal(0.15F);
+        var heal = SpellBuilder.Impacts.heal(healRatio);
         heal.attribute = EntityAttributes.GENERIC_MAX_HEALTH.getIdAsString();
         heal.attribute_from_target = true;
         heal.school = SpellSchools.HEALING;
@@ -334,7 +333,7 @@ public class BardSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "bard_tier_1_passive_1");
         var title = "Charismatic Performance";
         var effect = MrpgSkillEffects.CHARISMATIC_PERFORMANCE;
-        var description = "Applying a status effect has {trigger_chance} chance to increase your Healing Spell Power by "
+        var description = "Applying a status effect increases your Healing Spell Power by "
                 + TooltipTokens.effect(effect.id, 0, SpellSchools.HEALING.id)
                 + " and Spell Haste by "
                 + TooltipTokens.effect(effect.id, 0, SpellPowerMechanics.HASTE.id)
@@ -351,7 +350,6 @@ public class BardSkillSpells {
         trigger.impact = new Spell.Trigger.ImpactCondition();
         trigger.impact.impact_type = Spell.Impact.Action.Type.STATUS_EFFECT.toString();
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
-        trigger.chance = 0.35F;
         spell.passive.triggers = List.of(trigger);
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
@@ -368,7 +366,7 @@ public class BardSkillSpells {
         var title = "Irresistible Dance";
         // Two triggers (melee impact + spell impact), both at the same chance, so the renderer emits
         // `{trigger_chance_1}` / `{trigger_chance_2}` and the bare token would render literally.
-        var description = "Dealing damage has a low {trigger_chance_1} chance to briefly stun the target.";
+        var description = "Dealing damage has a {trigger_chance_1} chance to briefly stun the target.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.bardSchool;
@@ -377,8 +375,8 @@ public class BardSkillSpells {
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
         var meleeTrigger = SpellBuilder.Triggers.meleeAttackImpact();
-        meleeTrigger.chance = 0.08F;
-        var spellTrigger = SpellBuilder.Triggers.spellHit(0.08F, null);
+        meleeTrigger.chance = 0.15F;
+        var spellTrigger = SpellBuilder.Triggers.spellHit(0.15F, null);
         spell.passive.triggers = List.of(meleeTrigger, spellTrigger);
 
         var impact = SpellBuilder.Impacts.stun(1.5F);
@@ -393,7 +391,7 @@ public class BardSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "bard_tier_2_passive_1");
         var effect = MrpgSkillEffects.JOLLY_TIME;
         var title = "Jolly Time";
-        var description = "{trigger_chance} chance upon rolling to create a buff zone for {cloud_duration} sec, increasing offensive haste by "
+        var description = "Upon rolling, you create a buff zone for {cloud_duration} sec, increasing offensive haste by "
                 + TooltipTokens.effect(effect.id) + " and slightly healing allies within it.";
 
         var spell = SpellBuilder.createSpellPassive();
@@ -401,7 +399,6 @@ public class BardSkillSpells {
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.4F;
         spell.passive.triggers = List.of(trigger);
 
         spell.deliver.type = Spell.Delivery.Type.CLOUD;
@@ -459,6 +456,8 @@ public class BardSkillSpells {
         heal.school = SpellSchools.HEALING;
         spell.impacts = List.of(buff, heal);
 
+        SpellBuilder.Cost.cooldown(spell, 12F);
+
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }
     public static final MrpgSkillSpells.Entry bard_tier_2_passive_2 = add(bard_tier_2_passive_2());
@@ -466,19 +465,23 @@ public class BardSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "bard_tier_2_passive_2");
         var effect = MrpgSkillEffects.DANCING_FEET;
         var title = "Dancing Feet";
-        var description = "{trigger_chance} chance upon rolling to highly increase movement speed and jump height by "
-                + TooltipTokens.effect(effect.id) + " for {effect_duration} sec.";
+        var description = "Upon rolling, your movement speed is increased by "
+                + TooltipTokens.effect(effect.id, 0, Identifier.of(EntityAttributes.GENERIC_MOVEMENT_SPEED.getIdAsString()))
+                + " and your jump height by "
+                + TooltipTokens.effect(effect.id, 0, Identifier.of(EntityAttributes.GENERIC_JUMP_STRENGTH.getIdAsString()))
+                + " for {effect_duration} sec.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.bardSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.4F;
         spell.passive.triggers = List.of(trigger);
 
         var speed = SpellBuilder.Impacts.effectAdd(effect.id.toString(), 3, 0, 0);
         spell.impacts = List.of(speed);
+
+        SpellBuilder.Cost.cooldown(spell, 8F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.BARD));
     }

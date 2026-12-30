@@ -114,14 +114,19 @@ public class DeadeyeSkillSpells {
     public static final MrpgSkillSpells.Entry deadeye_tier_3_spell_1_modifier_1 = add(deadeye_tier_3_spell_1_modifier_1());
     private static MrpgSkillSpells.Entry deadeye_tier_3_spell_1_modifier_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "deadeye_tier_3_spell_1_modifier_1");
-        var title = "Persistent Venom";
-        var description = "Increases the effect amplifier cap of Venom Cask's poison by {effect_amplifier_cap_add}.";
+        var title = "Twin Casks";
+        var damagePenalty = 0.3F;
+        var description = "Venom Cask throws two casks at once, but deals " + TooltipTokens.bakedPercent(damagePenalty) + " less damage.";
         var spell = SpellBuilder.createSpellModifier();
         spell.school = MrpgSkillSpells.deadeyeSchool;
 
         var modifier = new Spell.Modifier();
-        modifier.spell_pattern = "archers_expansion:venom_cask_cloud";
-        modifier.effect_amplifier_cap_add = 1;
+        modifier.spell_pattern = "archers_expansion:venom_cask";
+        modifier.projectile_launch = new Spell.LaunchProperties();
+        modifier.projectile_launch.velocity = 0;
+        modifier.projectile_launch.extra_launch_count = 1;
+        modifier.power_modifier = new Spell.Impact.Modifier();
+        modifier.power_modifier.power_multiplier = -damagePenalty;
         spell.modifiers = List.of(modifier);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.DEADEYE));
@@ -130,17 +135,18 @@ public class DeadeyeSkillSpells {
     private static MrpgSkillSpells.Entry deadeye_tier_3_spell_1_modifier_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "deadeye_tier_3_spell_1_modifier_2");
         var title = "Sticky Toxic Slime";
-        var bonus = 0.3F;
-        var description = "Venom Cask additionally slows targets by " + TooltipTokens.bakedPercent(bonus)
-                + " for {effect_duration} sec.";
+        var slownessPerLevel = 0.15F;
+        var maxLevel = 4;
+        var description = "Venom Cask's cloud slows enemies by " + TooltipTokens.bakedPercent(slownessPerLevel)
+                + " each time it hits them, up to " + TooltipTokens.bakedPercent(slownessPerLevel * maxLevel)
+                + ", for {effect_duration} sec.";
         var spell = SpellBuilder.createSpellModifier();
         spell.school = MrpgSkillSpells.deadeyeSchool;
 
         var modifier = new Spell.Modifier();
         modifier.spell_pattern = "archers_expansion:venom_cask_cloud";
 
-        var slow = SpellBuilder.Impacts.effectSet(StatusEffects.SLOWNESS.getIdAsString(), 4, 0);
-        slow.action.status_effect.amplifier_power_multiplier = bonus;
+        var slow = SpellBuilder.Impacts.effectAdd(StatusEffects.SLOWNESS.getIdAsString(), 4, 1, maxLevel - 1);
         modifier.mutate_impacts = Spell.Modifier.ImpactListModifier.APPEND;
         modifier.impacts = List.of(slow);
 
@@ -401,7 +407,7 @@ public class DeadeyeSkillSpells {
 
         var trigger = SpellBuilder.Triggers.arrowHit();
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
-        trigger.chance = 0.05F;
+        trigger.chance = 0.2F;
         spell.passive.triggers = List.of(trigger);
 
         var impact = SpellBuilder.Impacts.heal(0.025F);
@@ -424,14 +430,13 @@ public class DeadeyeSkillSpells {
     private static MrpgSkillSpells.Entry deadeye_tier_2_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "deadeye_tier_2_passive_1");
         var title = "Poison Bomb";
-        var description = "{trigger_chance} chance upon rolling to leave behind Choking Gas for {cloud_duration} sec.";
+        var description = "Upon rolling, you leave behind Choking Gas for {cloud_duration} sec.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.deadeyeSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.deliver.type = Spell.Delivery.Type.CLOUD;
@@ -472,6 +477,8 @@ public class DeadeyeSkillSpells {
         MrpgSkillSpells.poisonDeny(debuff);
         spell.impacts = List.of(debuff);
 
+        SpellBuilder.Cost.cooldown(spell, 10F);
+
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.DEADEYE));
     }
     public static final Color SMOKE_BOMB_COLOR = Color.from(0x302c2c);
@@ -479,14 +486,13 @@ public class DeadeyeSkillSpells {
     private static MrpgSkillSpells.Entry deadeye_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "deadeye_tier_2_passive_2");
         var title = "Smoke Bomb";
-        var description = "{trigger_chance} chance upon rolling to leave behind a Smoke Bomb for {cloud_duration} sec. Blinding enemies and increasing Evasion for allies.";
+        var description = "Upon rolling, you leave behind a Smoke Bomb for {cloud_duration} sec, blinding enemies and increasing Evasion for allies.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.deadeyeSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.deliver.type = Spell.Delivery.Type.CLOUD;
@@ -532,6 +538,8 @@ public class DeadeyeSkillSpells {
 
         spell.impacts = List.of(debuff, debuff2, buff);
 
+        SpellBuilder.Cost.cooldown(spell, 12F);
+
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.DEADEYE));
     }
     public static final MrpgSkillSpells.Entry deadeye_tier_3_passive_1 = add(deadeye_tier_3_passive_1());
@@ -566,7 +574,7 @@ public class DeadeyeSkillSpells {
 
         spell.impacts = List.of(custom);
 
-        SpellBuilder.Cost.cooldown(spell, 20F);
+        SpellBuilder.Cost.cooldown(spell, 10F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.DEADEYE));
     }

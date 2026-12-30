@@ -109,7 +109,7 @@ public class ForcemasterSkillSpells {
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        var trigger = SpellBuilder.Triggers.specificSpellHit("forcemaster_rpg:belial_smashing");
+        var trigger = MrpgSkillSpells.meleeSkillHit("forcemaster_rpg:belial_smashing");
         trigger.chance = 0.25F;
         spell.passive.triggers = List.of(trigger);
 
@@ -266,7 +266,7 @@ public class ForcemasterSkillSpells {
                                 .count(20).speed(0.15F, 0.15F)));
         spell.impacts = List.of(impact);
 
-        SpellBuilder.Cost.cooldown(spell, 5F);
+        SpellBuilder.Cost.cooldown(spell, 2F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.FORCEMASTER));
     }
@@ -277,7 +277,7 @@ public class ForcemasterSkillSpells {
         var effect = MrpgSkillEffects.FORCE_RELEASE;
         // Two modifiers (spell haste, spell crit chance), both +2%. The status effect's modifier map
         // is unordered, so the attribute is named explicitly rather than read by list position.
-        var description = "Arcane spell impacts have {trigger_chance} chance to increase spell haste & spell crit chance by "
+        var description = "Arcane spell impacts increase spell haste & spell crit chance by "
                 + TooltipTokens.effect(effect.id, 0, SpellPowerMechanics.HASTE.id)
                 + " for {effect_duration} sec. The effect can be stacked {effect_amplifier_cap} times.";
 
@@ -287,9 +287,8 @@ public class ForcemasterSkillSpells {
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        var trigger = SpellBuilder.Triggers.activeSpellHit(0.25F,"arcane");
+        var trigger = SpellBuilder.Triggers.activeSpellHit(1F,"arcane");
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
-        trigger.chance = 0.25F;
         spell.passive.triggers = List.of(trigger);
 
         var impact = SpellBuilder.Impacts.effectAdd(effect.id.toString(), 10F, 1,5);
@@ -342,14 +341,13 @@ public class ForcemasterSkillSpells {
     private static MrpgSkillSpells.Entry forcemaster_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "forcemaster_tier_2_passive_2");
         var title = "Calm Mind";
-        var description = "Upon rolling, {trigger_chance} chance to slightly reduce active arcane cooldowns.";
+        var description = "Rolling reduces your active arcane cooldowns by 25%%.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.forcemasterCasterSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         Spell.Impact impact = new Spell.Impact();
@@ -367,6 +365,8 @@ public class ForcemasterSkillSpells {
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)),
                 SpellBuilder.Particles.popUpSign(SpellEngineParticles.sign_hourglass.id(), Color.ARCANE));
         spell.impacts = List.of(impact);
+
+        SpellBuilder.Cost.cooldown(spell, 10F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.FORCEMASTER));
     }
@@ -412,7 +412,7 @@ public class ForcemasterSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "forcemaster_tier_3_passive_2");
         var title = "Sury's Grace";
         var effect = MrpgSkillEffects.SURYS_GRACE;
-        var description = "Casting Forcemaster Spells has a {trigger_chance} to increase arcane spell power & spell haste by "
+        var description = "Casting Forcemaster spells increases arcane spell power & spell haste by "
                 + TooltipTokens.effect(effect.id, 0, SpellSchools.ARCANE.id)
                 + " for {effect_duration} sec.";
 

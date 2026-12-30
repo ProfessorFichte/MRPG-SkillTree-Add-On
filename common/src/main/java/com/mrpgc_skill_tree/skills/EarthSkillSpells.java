@@ -170,7 +170,7 @@ public class EarthSkillSpells {
         var title = effect.title;
         // Single modifier (armor), so the token's blank-attribute fallback is unambiguous. Amplifier
         // 0 = the per-stack value.
-        var description = "Earth spell impacts have {trigger_chance} chance to apply Earthen Blessing effect."
+        var description = "Earth spell impacts apply Earthen Blessing effect."
                 + " Increasing armor by " + TooltipTokens.effect(effect.id)
                 + ", stacking up to {effect_amplifier_cap} times, lasting {effect_duration} sec.";
         var spell = SpellBuilder.createSpellPassive();
@@ -178,7 +178,7 @@ public class EarthSkillSpells {
         spell.range = 0;
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        var trigger = SpellBuilder.Triggers.activeSpellHit(0.2F, "earth");
+        var trigger = SpellBuilder.Triggers.activeSpellHit(1F, "earth");
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
         spell.passive.triggers = List.of(trigger);
 
@@ -191,7 +191,7 @@ public class EarthSkillSpells {
                                 .extent(1.0F)));
         impact.sound = new Sound(MrpgSkillSounds.earthen_blessing.id());
         spell.impacts = List.of(impact);
-        SpellBuilder.Cost.cooldown(spell, 5F);
+        SpellBuilder.Cost.cooldown(spell, 1F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.EARTH));
     }
@@ -227,14 +227,13 @@ public class EarthSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "earth_tier_2_passive_1");
         var effect = MrpgSkillEffects.DIFFICULT_TERRAIN;
         var title = "Difficult Terrain";
-        var description = "{trigger_chance} chance upon rolling to leave difficult terrain behind for {cloud_duration} sec, slowing for {effect_duration} sec and dealing {damage} damage to enemies.";
+        var description = "Upon rolling, you leave difficult terrain behind for {cloud_duration} sec, slowing for {effect_duration} sec and dealing {damage} damage to enemies.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.earthWizardSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.deliver.type = Spell.Delivery.Type.CLOUD;
@@ -262,20 +261,21 @@ public class EarthSkillSpells {
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)));
         spell.impacts = List.of(debuff, damage);
 
+        SpellBuilder.Cost.cooldown(spell, 8F);
+
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.EARTH));
     }
     public static final MrpgSkillSpells.Entry earth_tier_2_passive_2 = add(earth_tier_2_passive_2());
     private static MrpgSkillSpells.Entry earth_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "earth_tier_2_passive_2");
         var title = "Seismic Entry";
-        var description = "{trigger_chance_1} chance while rolling to deal {damage} damage and knock up nearby enemies.";
+        var description = "Rolling deals {damage} damage and knocks up nearby enemies.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.earthWizardSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.35F;
         spell.passive.triggers = List.of(trigger);
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
@@ -304,6 +304,8 @@ public class EarthSkillSpells {
                                 .verticalOrigin(ParticleGroupBuilder.Batches.FEET)));
         areaImpact.sound = new Sound(MrpgSkillSounds.seismic_entry.id());
         spell.area_impact = areaImpact;
+
+        SpellBuilder.Cost.cooldown(spell, 10F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.EARTH));
     }
@@ -341,15 +343,35 @@ public class EarthSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "earth_tier_3_passive_2");
         var title = "Aftershock";
         float radius = 5F;
-        var description = "Taking damage has {trigger_chance} chance to deal {damage} damage to nearby targets.";
+        int stacks = 3;
+        int cooldown = 8;
+        var effect = MrpgSkillEffects.AFTERSHOCK;
+        var description = "Taking damage builds up Aftershock. At " + stacks
+                + " stacks, the ground quakes, dealing {damage} damage to nearby enemies. Can quake once every "
+                + cooldown + " sec.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.earthWizardSchool;
-        spell.range = radius;
+        spell.range = 0;
 
-        spell.target.type = Spell.Target.Type.AREA;
-        spell.target.area = new Spell.Target.Area();
+        spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        spell.release.visuals = Fx.Visuals.of(
+        var buildUp = SpellBuilder.Triggers.damageIncoming();
+        buildUp.target_override = Spell.Trigger.TargetSelector.CASTER;
+        spell.passive.triggers = List.of(buildUp);
+
+        var quake = SpellBuilder.Triggers.damageTaken();
+        quake.target_override = Spell.Trigger.TargetSelector.CASTER;
+        quake.aoe_source_override = Spell.Trigger.TargetSelector.CASTER;
+        SpellBuilder.Deliver.stash(spell, effect.id.toString(), 10F, quake);
+        spell.deliver.stash_effect.stacking = true;
+        spell.deliver.stash_effect.amplifier = stacks - 1;
+        spell.deliver.stash_effect.consume = stacks;
+        spell.deliver.stash_effect.consume_any_stacks = false;
+
+        var area = new Spell.AreaImpact();
+        area.radius = radius;
+        area.execute_action_type = Spell.Impact.Action.Type.DAMAGE;
+        area.visuals = Fx.Visuals.of(
                 ParticleGroupBuilder.magic(SpellEngineParticles.magic_spark, ParticleGroup.Motion.ASCEND)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .count(40).speed(0.6F, 0.8F)),
@@ -365,19 +387,27 @@ public class EarthSkillSpells {
                         .appearance(a -> a.scale(radius * 0.8F).color(EARTH_SPELL_COLOR.toRGBA())),
                 SpellBuilder.Particles.area(SpellEngineParticles.area_effect_658.id())
                         .appearance(a -> a.scale(radius).color(EARTH_SPELL_COLOR.toRGBA())));
-        spell.release.sound = Sound.withVolume(Identifier.of("mrpg_lib:earth_magic_impact1"),0.7F);
+        area.sound = Sound.withVolume(Identifier.of("mrpg_lib:earth_magic_impact1"),0.7F);
 
-        var trigger = SpellBuilder.Triggers.damageTaken();
-        trigger.chance = 0.25F;
-        trigger.aoe_source_override = Spell.Trigger.TargetSelector.CASTER;
-        spell.passive.triggers = List.of(trigger);
+        spell.area_impact = area;
 
-        var damage = SpellBuilder.Impacts.damage(0.5F,0.2F);
+        var damage = SpellBuilder.Impacts.damage(0.75F, 0.2F);
+        damage.action.allow_on_center_target = false;
         damage.visuals = Fx.Visuals.of(
                 ParticleGroupBuilder.of(SpellEngineParticles.smoke_medium)
                         .batch(b -> b.shape(ParticleGroup.Shape.SPHERE)
                                 .count(20).speed(0.2F, 0.3F)));
-        spell.impacts = List.of(damage);
+
+        // Firing the stash does not start the passive's own cooldown.
+        var recharge = new Spell.Impact();
+        recharge.action = new Spell.Impact.Action();
+        recharge.action.type = Spell.Impact.Action.Type.COOLDOWN;
+        recharge.action.apply_to_caster = true;
+        recharge.action.cooldown = new Spell.Impact.Action.Cooldown();
+        recharge.action.cooldown.passives = new Spell.Impact.Action.Cooldown.Modify();
+        recharge.action.cooldown.passives.id = id.toString();
+        recharge.action.cooldown.passives.duration_add = cooldown * 20F;
+        spell.impacts = List.of(damage, recharge);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.EARTH));
     }

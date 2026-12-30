@@ -1,18 +1,78 @@
 {
   "school": "spell_power:earth",
-  "range": 5.0,
+  "range": 0.0,
   "tier": 1,
   "type": "PASSIVE",
   "passive": {
     "triggers": [
       {
-        "aoe_source_override": "CASTER",
+        "target_override": "CASTER",
         "type": "DAMAGE_TAKEN",
-        "chance": 0.25
+        "stage": "PRE"
       }
     ]
   },
-  "release": {
+  "target": {
+    "type": "FROM_TRIGGER"
+  },
+  "deliver": {
+    "type": "STASH_EFFECT",
+    "stash_effect": {
+      "id": "mrpgc_skill_tree:aftershock",
+      "amplifier": 2,
+      "stacking": true,
+      "triggers": [
+        {
+          "target_override": "CASTER",
+          "aoe_source_override": "CASTER",
+          "type": "DAMAGE_TAKEN"
+        }
+      ],
+      "consume": 3
+    }
+  },
+  "impacts": [
+    {
+      "action": {
+        "type": "DAMAGE",
+        "allow_on_center_target": false,
+        "damage": {
+          "spell_power_coefficient": 0.75,
+          "knockback": 0.2
+        }
+      },
+      "visuals": {
+        "particles": [
+          {
+            "id": "spell_engine:smoke_medium",
+            "appearance": {},
+            "batch": {
+              "count": 20.0,
+              "shape": "SPHERE",
+              "anchor": "ENTITY",
+              "min_speed": 0.2,
+              "max_speed": 0.3
+            }
+          }
+        ]
+      }
+    },
+    {
+      "action": {
+        "type": "COOLDOWN",
+        "apply_to_caster": true,
+        "cooldown": {
+          "passives": {
+            "id": "mrpgc_skill_tree:earth_tier_3_passive_2",
+            "duration_add": 160.0
+          }
+        }
+      }
+    }
+  ],
+  "area_impact": {
+    "execute_action_type": "DAMAGE",
+    "radius": 5.0,
     "visuals": {
       "particles": [
         {
@@ -85,36 +145,6 @@
       "volume": 0.7
     }
   },
-  "target": {
-    "type": "AREA",
-    "area": {}
-  },
-  "impacts": [
-    {
-      "action": {
-        "type": "DAMAGE",
-        "damage": {
-          "spell_power_coefficient": 0.5,
-          "knockback": 0.2
-        }
-      },
-      "visuals": {
-        "particles": [
-          {
-            "id": "spell_engine:smoke_medium",
-            "appearance": {},
-            "batch": {
-              "count": 20.0,
-              "shape": "SPHERE",
-              "anchor": "ENTITY",
-              "min_speed": 0.2,
-              "max_speed": 0.3
-            }
-          }
-        ]
-      }
-    }
-  ],
   "cost": {
     "durability": 0
   }

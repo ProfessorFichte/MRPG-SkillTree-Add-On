@@ -83,19 +83,20 @@ public class WarArcherSkillSpells {
     private static MrpgSkillSpells.Entry war_archer_tier_2_spell_2_modifier_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "war_archer_tier_2_spell_2_modifier_1");
         var title = "Instant Reload";
-        var description = "Dual Shot arrows have {impact_chance} chance to reset its cooldown on hit.";
+        var description = "Dual Shot hits reduce its own remaining cooldown by 1 sec.";
         var spell = SpellBuilder.createSpellModifier();
         spell.school = MrpgSkillSpells.warArcherSchool;
 
-        var reset = SpellBuilder.Impacts.resetCooldownActive("archers_expansion:dual_shot");
-        reset.chance = 0.15F;
-        reset.action.apply_to_caster = true;
-        reset.sound = new Sound(SpellEngineSounds.SPELL_COOLDOWN_IMPACT.id());
+        var reduce = SpellBuilder.Impacts.resetCooldownActive("archers_expansion:dual_shot");
+        reduce.action.cooldown.actives.duration_multiplier = 1F;
+        reduce.action.cooldown.actives.duration_add = -20F;
+        reduce.action.apply_to_caster = true;
+        reduce.sound = new Sound(SpellEngineSounds.SPELL_COOLDOWN_IMPACT.id());
 
         var modifier = new Spell.Modifier();
         modifier.spell_pattern = "archers_expansion:dual_shot";
         modifier.mutate_impacts = Spell.Modifier.ImpactListModifier.APPEND;
-        modifier.impacts = List.of(reset);
+        modifier.impacts = List.of(reduce);
         spell.modifiers = List.of(modifier);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.WAR_ARCHER));
@@ -353,7 +354,7 @@ public class WarArcherSkillSpells {
     private static MrpgSkillSpells.Entry war_archer_tier_1_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "war_archer_tier_1_passive_2");
         var title = "Protector of the Tower";
-        var description = "Your arrow hits have {trigger_chance} chance to increase your armor by "
+        var description = "Your arrow hits increase your armor by "
                 + TooltipTokens.effect(MrpgSkillEffects.TOWER_PROTECTOR.id, 0,
                         Identifier.of(EntityAttributes.GENERIC_ARMOR.getIdAsString()))
                 + " and knockback resistance by "
@@ -368,7 +369,6 @@ public class WarArcherSkillSpells {
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
         var trigger = SpellBuilder.Triggers.arrowHit();
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
-        trigger.chance = 0.35F;
         spell.passive.triggers = List.of(trigger);
 
 
@@ -407,13 +407,12 @@ public class WarArcherSkillSpells {
     private static MrpgSkillSpells.Entry war_archer_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "war_archer_tier_2_passive_2");
         var title = "Reposition";
-        var description = "Rolling has {trigger_chance} chance to clear 1 negative effect.";
+        var description = "Rolling clears 1 negative effect.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.warArcherSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         var impact = SpellBuilder.Impacts.effectCleanse();
@@ -423,6 +422,8 @@ public class WarArcherSkillSpells {
                                 .count(20).speed(0.2F, 0.4F)));
         impact.sound = new Sound(SpellEngineSounds.GENERIC_DISPEL_1.id());
         spell.impacts = List.of(impact);
+
+        SpellBuilder.Cost.cooldown(spell, 10F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.WAR_ARCHER));
     }
@@ -456,7 +457,7 @@ public class WarArcherSkillSpells {
         spell.arrow_perks.bypass_iframes = true;
         spell.arrow_perks.knockback = 0.5F;
 
-        SpellBuilder.Cost.cooldown(spell, 20);
+        SpellBuilder.Cost.cooldown(spell, 15F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, MrpgSkillSpells.Category.WAR_ARCHER);
     }

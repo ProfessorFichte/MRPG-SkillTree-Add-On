@@ -8,7 +8,6 @@
       {
         "target_override": "CASTER",
         "type": "SPELL_IMPACT_SPECIFIC",
-        "chance": 0.2,
         "spell": {
           "school": "earth",
           "type": "ACTIVE"
@@ -58,7 +57,7 @@
   "cost": {
     "durability": 0,
     "cooldown": {
-      "duration": 5.0
+      "duration": 1.0
     }
   }
 }

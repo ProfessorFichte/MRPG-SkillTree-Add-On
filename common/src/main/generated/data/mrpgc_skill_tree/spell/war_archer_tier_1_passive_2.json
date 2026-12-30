@@ -7,8 +7,7 @@
     "triggers": [
       {
         "target_override": "CASTER",
-        "type": "ARROW_IMPACT",
-        "chance": 0.35
+        "type": "ARROW_IMPACT"
       }
     ]
   },

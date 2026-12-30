@@ -14,7 +14,9 @@
             "status_effect": {
               "effect_id": "minecraft:slowness",
               "duration": 4.0,
-              "amplifier_power_multiplier": 0.3
+              "amplifier": 1,
+              "amplifier_cap": 3,
+              "apply_mode": "ADD"
             }
           }
         }

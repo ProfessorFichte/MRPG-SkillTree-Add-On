@@ -9,14 +9,13 @@
       "mutate_impacts": "APPEND",
       "impacts": [
         {
-          "chance": 0.15,
           "action": {
             "type": "COOLDOWN",
             "apply_to_caster": true,
             "cooldown": {
               "actives": {
                 "id": "archers_expansion:dual_shot",
-                "duration_multiplier": 0.0
+                "duration_add": -20.0
               }
             }
           },

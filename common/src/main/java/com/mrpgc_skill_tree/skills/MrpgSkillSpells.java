@@ -79,6 +79,18 @@ public class MrpgSkillSpells {
         spell.tooltip.show_activation = false;
         return spell;
     }
+    static Spell.Trigger customImpactHit(String spellId) {
+        var trigger = SpellBuilder.Triggers.specificSpellHit(spellId);
+        trigger.impact.impact_type = Spell.Impact.Action.Type.CUSTOM.toString();
+        return trigger;
+    }
+    // MELEE deliveries strike before their impacts run, so impact triggers miss kills and spells without impacts
+    static Spell.Trigger meleeSkillHit(String spellId) {
+        var trigger = SpellBuilder.Triggers.meleeAttackImpact();
+        trigger.spell = new Spell.Trigger.SpellCondition();
+        trigger.spell.id = spellId;
+        return trigger;
+    }
     static Spell.Impact.TargetModifier createImpactModifier(String entityType) {
         var condition = new Spell.TargetCondition();
         condition.entity_type = entityType;

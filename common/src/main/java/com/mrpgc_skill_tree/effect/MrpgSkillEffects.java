@@ -72,6 +72,15 @@ public class MrpgSkillEffects {
                     )
             )
     ));
+    public static Effects.Entry SLOW_FALL = add(new Effects.Entry(Identifier.of(MOD_ID, "slow_fall"),
+            "Slow Fall",
+            "Falling slowly.",
+            new SlowFallStatusEffect(StatusEffectCategory.HARMFUL, MoreSpellSchools.AIR.color),
+            new EffectConfig(
+                    List.of(
+                    )
+            )
+    ));
     public static Effects.Entry AIR_BUBBLE = add(new Effects.Entry(Identifier.of(MOD_ID, "air_bubble"),
             "Air Bubble",
             "Absorbs damage.",
@@ -203,6 +212,15 @@ public class MrpgSkillEffects {
                                     0.5F,
                                     EntityAttributeModifier.Operation.ADD_VALUE
                             )
+                    )
+            )
+    ));
+    public static Effects.Entry AFTERSHOCK = add(new Effects.Entry(Identifier.of(MOD_ID, "aftershock"),
+            "Aftershock",
+            "Building up to a quake.",
+            new CustomStatusEffect(StatusEffectCategory.BENEFICIAL, MoreSpellSchools.EARTH.color),
+            new EffectConfig(
+                    List.of(
                     )
             )
     ));
@@ -707,7 +725,7 @@ public class MrpgSkillEffects {
                             ),
                             new AttributeModifier(
                                     EntityAttributes.GENERIC_KNOCKBACK_RESISTANCE.getIdAsString(),
-                                    0.2F,
+                                    0.1F,
                                     EntityAttributeModifier.Operation.ADD_VALUE
                             )
                     )
@@ -938,17 +956,8 @@ public class MrpgSkillEffects {
                 user.removeStatusEffect(CAMOUFLAGED.entry);
             }
         });
-        OnRemoval.configure(SHADOWS_REFUGE.effect, (context) -> {
-           ((ShadowsRefugeStatusEffect) SHADOWS_REFUGE.effect).onStealthRemoved(context.entity());
-            if (context.entity().hasStatusEffect(SHADOWS_REFUGE.entry)) {
-                context.entity().removeStatusEffect(SHADOWS_REFUGE.entry);
-            }
-        });
-        OnRemoval.configure(CAMOUFLAGED.effect, (context) -> {
-            if (context.entity().hasStatusEffect(CAMOUFLAGED.entry)) {
-                context.entity().removeStatusEffect(CAMOUFLAGED.entry);
-            }
-        });
+        OnRemoval.configure(SHADOWS_REFUGE.effect, (context) ->
+                ((ShadowsRefugeStatusEffect) SHADOWS_REFUGE.effect).onStealthRemoved(context.entity()));
 
         ActionImpairing.configure(SURYS_TENACITY.effect, EntityActionsAllowed.SILENCE);
         Protection.register(OBSIDIAN_SKIN.entry, new Protection.Pop(
@@ -961,11 +970,5 @@ public class MrpgSkillEffects {
         ));
 
         InstantCast.register(RADIANT_ENCORE.entry.getKey().get(), new InstantCast.Args(InstantCast.Selection.NONE, null, null));
-        SpellEvents.SPELL_CAST.register((args) -> {
-            var caster = args.caster();
-            if (caster.hasStatusEffect(RADIANT_ENCORE.entry)) {
-                caster.removeStatusEffect(RADIANT_ENCORE.entry);
-            }
-        });
     }
 }

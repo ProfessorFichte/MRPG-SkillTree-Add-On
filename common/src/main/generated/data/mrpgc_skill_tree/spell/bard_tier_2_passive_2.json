@@ -6,8 +6,7 @@
   "passive": {
     "triggers": [
       {
-        "type": "ROLL",
-        "chance": 0.4
+        "type": "ROLL"
       }
     ]
   },
@@ -24,6 +23,9 @@
     }
   ],
   "cost": {
-    "durability": 0
+    "durability": 0,
+    "cooldown": {
+      "duration": 8.0
+    }
   }
 }

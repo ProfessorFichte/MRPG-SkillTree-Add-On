@@ -1,6 +1,5 @@
 package com.mrpgc_skill_tree.skills;
 
-import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.util.Identifier;
 import com.mrpg_lib.compat.spell_engine.particle.MoreSpellParticles;
 import com.mrpg_lib.compat.spell_power.MoreSpellSchools;
@@ -39,23 +38,16 @@ public class AirSkillSpells {
     private static MrpgSkillSpells.Entry air_tier_2_spell_1_modifier_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "air_tier_2_spell_1_modifier_1");
         var title = "Slow Fall";
-        var description = "Aeroblast has a {trigger_chance} to apply slow falling for {effect_duration} sec.";
-        var spell = MrpgSkillSpells.createModifierAlikePassiveSpell();
+        var description = "Aeroblast makes enemies fall slowly for {effect_duration} sec.";
+        var spell = SpellBuilder.createSpellModifier();
         spell.school = MrpgSkillSpells.airWizardSchool;
-        spell.range = 0;
 
-        spell.target.type = Spell.Target.Type.FROM_TRIGGER;
+        var modifier = new Spell.Modifier();
+        modifier.spell_pattern = "elemental_wizards_rpg:wind_aeroblast";
+        modifier.mutate_impacts = Spell.Modifier.ImpactListModifier.APPEND;
+        modifier.impacts = List.of(SpellBuilder.Impacts.effectSet(MrpgSkillEffects.SLOW_FALL.id.toString(), 2, 0));
 
-        var trigger = SpellBuilder.Triggers.specificSpellHit("elemental_wizards_rpg:wind_aeroblast");
-        trigger.chance = 0.3F;
-        spell.passive.triggers = List.of(trigger);
-
-        var debuff = SpellBuilder.Impacts.effectSet(StatusEffects.SLOW_FALLING.getIdAsString(), 2, 0);
-        debuff.action.status_effect.amplifier_power_multiplier = 0.2F;
-        debuff.action.status_effect.refresh_duration = true;
-        spell.impacts = List.of(debuff);
-
-        SpellBuilder.Cost.cooldown(spell, 0.5F);
+        spell.modifiers = List.of(modifier);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.AIR));
     }
@@ -169,20 +161,20 @@ public class AirSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "air_tier_1_passive_1");
         var effect = MrpgSkillEffects.IMPETUS;
         var title = effect.title;
-        var description = "Air spell impacts have {trigger_chance} chance to increase the casters Spell Haste by "
+        var description = "Air spell impacts increase your Spell Haste by "
                 + TooltipTokens.effect(effect.id)
-                + " for {effect_duration} sec.";
+                + ", stacking up to {effect_amplifier_cap} times, lasting {effect_duration} sec.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.airWizardSchool;
         spell.range = 0;
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        var trigger = SpellBuilder.Triggers.activeSpellHit(0.05F, "air");
+        var trigger = SpellBuilder.Triggers.activeSpellHit(1F, "air");
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
         spell.passive.triggers = List.of(trigger);
 
-        var impact = SpellBuilder.Impacts.effectSet(effect.id.toString(), 5F, 0);
+        var impact = SpellBuilder.Impacts.effectAdd(effect.id.toString(), 5F, 1, 2);
         impact.visuals = Fx.Visuals.of(
                 ParticleGroupBuilder.magic(SpellEngineParticles.magic_stripe, ParticleGroup.Motion.FLOAT)
                         .batch(b -> b.shape(ParticleGroup.Shape.PIPE).widthFactor(2F)
@@ -211,7 +203,7 @@ public class AirSkillSpells {
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
 
-        var trigger = SpellBuilder.Triggers.spellHit(0.5F,"air");
+        var trigger = SpellBuilder.Triggers.spellHit(1F,"air");
         trigger.target_conditions = List.of(SpellBuilder.TargetConditions.lowHP(healthThreshold));
         spell.passive.triggers = List.of(trigger);
 
@@ -228,7 +220,7 @@ public class AirSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "air_tier_2_passive_1");
         var effect = MrpgSkillEffects.TAILWIND;
         var title = "Tailwind";
-        var description = "{trigger_chance} chance upon rolling to leave tailwind behind for {cloud_duration} sec, increasing movement speed by "
+        var description = "Upon rolling, you leave tailwind behind for {cloud_duration} sec, increasing movement speed by "
                 + TooltipTokens.effect(effect.id)
                 + " for {effect_duration} sec.";
 
@@ -237,7 +229,6 @@ public class AirSkillSpells {
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.deliver.type = Spell.Delivery.Type.CLOUD;
@@ -272,20 +263,21 @@ public class AirSkillSpells {
                                 .extent(3.5F)));
         spell.impacts = List.of(buff);
 
+        SpellBuilder.Cost.cooldown(spell, 10F);
+
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.AIR));
     }
     public static final MrpgSkillSpells.Entry air_tier_2_passive_2 = add(air_tier_2_passive_2());
     private static MrpgSkillSpells.Entry air_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "air_tier_2_passive_2");
         var title = "Strongwind";
-        var description = "{trigger_chance} chance upon rolling to summon a twister that chases and damages nearby enemies.";
+        var description = "Upon rolling, you summon a twister that chases and damages nearby enemies.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.airWizardSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
@@ -316,6 +308,8 @@ public class AirSkillSpells {
         areaImpact.radius = 2.5F;
         areaImpact.force_indirect = true;
         spell.area_impact = areaImpact;
+
+        SpellBuilder.Cost.cooldown(spell, 12F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.AIR));
     }
@@ -408,7 +402,7 @@ public class AirSkillSpells {
         impact.sound = new Sound("mrpg_lib:air_magic_impact3");
         spell.impacts = List.of(impact);
 
-        SpellBuilder.Cost.cooldown(spell, 20F);
+        SpellBuilder.Cost.cooldown(spell, 10F);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.AIR));
     }

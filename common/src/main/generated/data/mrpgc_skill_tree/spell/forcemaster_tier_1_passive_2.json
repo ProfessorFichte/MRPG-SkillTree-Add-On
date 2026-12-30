@@ -8,7 +8,6 @@
       {
         "target_override": "CASTER",
         "type": "SPELL_IMPACT_SPECIFIC",
-        "chance": 0.25,
         "spell": {
           "school": "arcane",
           "type": "ACTIVE"

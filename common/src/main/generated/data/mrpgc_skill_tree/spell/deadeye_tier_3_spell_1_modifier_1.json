@@ -5,8 +5,14 @@
   "type": "MODIFIER",
   "modifiers": [
     {
-      "spell_pattern": "archers_expansion:venom_cask_cloud",
-      "effect_amplifier_cap_add": 1
+      "spell_pattern": "archers_expansion:venom_cask",
+      "projectile_launch": {
+        "velocity": 0.0,
+        "extra_launch_count": 1
+      },
+      "power_modifier": {
+        "power_multiplier": -0.3
+      }
     }
   ]
 }

@@ -3,7 +3,7 @@
 All notable changes to More RPG Classes - Skill Tree are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [1.3.2+1.21.1]
+## [1.4.0+1.21.1]
 
 ### Changed
 - Icy Rebirth (Tundra Hunter) can now stack Frosted up to level X, so it still leads to Frozen Solid with the new frost rule of More RPG Library
@@ -11,9 +11,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Melodic Protection now shows orbiting shields around you, one per stack
 - Twister and Tidal Wave nodes now use the main spells of Elemental Wizards, which needs version 3.2.5 or newer if it is installed
 - Endless Tide is now Bigger Waves: it makes Tidal Wave and its hitbox 75% larger instead of reducing the cooldown on hit
+- Persistent Venom is now Twin Casks: Venom Cask throws two casks at once, but deals 30% less damage. Needs Archers Expansion 2.2.4 or newer if it is installed
+- Sticky Toxic Slime now slows enemies by 15% each time the cloud hits them, up to 60%, instead of scaling with ranged damage
+- Adopt Skill Tree 1.7.0
+- Nodes that relied on luck are now reliable, following the rebalance of Skill Tree 1.7.0:
+  - All roll passives now always trigger and have a cooldown instead: Tailwind, Poison Bomb, Seismic Entry, Terrain Mastery, Calm Mind and Reposition 10 sec, Strongwind, Jolly Time and Smoke Bomb 12 sec, Difficult Terrain and Dancing Feet 8 sec, Winter's Cloak 15 sec, Soothing Mist 20 sec
+  - Impetus always triggers and stacks up to 3 times (was 5% chance, no stacks)
+  - Eye of the Storm, Earthen Blessing, Force Release, Protector of the Tower and Charismatic Performance always trigger
+  - Instant Reload: every Dual Shot hit reduces its remaining cooldown by 1 sec (was 15% chance to reset it)
+  - Radiant Encore: Encore always makes your next spell instant, within 5 sec, 20 sec cooldown (was 25% chance)
+  - Refreshing Replay: Encore always heals (was 50% chance)
+  - Slow Fall always triggers (was 30% chance)
+  - Persistent Bubbles always triggers and slows every enemy in the beam (was 15% chance, one enemy per second)
+  - Icy Rebirth always triggers on kill, 5 sec cooldown (was 35% chance)
+  - Aftershock builds up with every hit you take and quakes at 3 stacks for 0.75 instead of 0.5 damage, 8 sec cooldown (was 25% chance)
+- Higher chances: Withdraw 20% (was 5%), Cleave 25% (was 15%), Irresistible Dance 15% (was 8%)
+- Shorter cooldowns: Wind Flurry and Heartseeker 10 sec (was 20), Rapid Fire 15 sec (was 20), Blood Fists 2 sec (was 5)
+- Rapier Specialisation now gives 4% critical strike chance instead of 5% attack damage. Without Critical Strike installed it gives 4% attack damage
+- Protector of the Tower now gives 0.1 knockback resistance per stack (was 0.2). Existing `effects_v1.json` configs keep the old value
 
 ### Fixed
 
+- Radiant Encore now works, its effect was removed by the Encore cast itself
+- Fixed a crash when Camouflaged or Shadow's Refuge was cleared together with all other effects, for example by drinking milk
+- Fixed wrong or incomplete descriptions of Dancing Feet, Sury's Grace, Slow Fall, Refreshing Replay and Icy Rebirth
+- Guillotine Ecstasy and Norse Warmonger now work, killing a target with Northerners Guillotine never triggered them
+- Phantom Execution (Puncture), Glorious Victor (Decapitate) and Uppercut (Belial Smashing) now work, they never triggered either
+- Slow Fall now works on enemies, before it never did anything to them
 - Obstacle Dripstones and Sharp Dripstones now work, they never reached the stones of Terra Circle (with Elemental Wizards 3.2.5)
 - Heartseeker now deals more damage to targets below 50% and 25% health (with More RPG Library 2.9.0)
 - Fixed Reckless Rage leaving the player at exactly 0 health when its cost matched the remaining health

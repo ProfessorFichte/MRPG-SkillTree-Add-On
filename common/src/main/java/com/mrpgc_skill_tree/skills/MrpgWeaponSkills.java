@@ -252,7 +252,7 @@ public class MrpgWeaponSkills {
         spell.school = ExternalSpellSchools.PHYSICAL_MELEE;
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
-        var trigger = SpellBuilder.Triggers.specificSpellHit("mrpg_lib:puncture");
+        var trigger = MrpgSkillSpells.meleeSkillHit("mrpg_lib:puncture");
         trigger.target_conditions = List.of(SpellBuilder.TargetConditions.dead());
         spell.passive.triggers = List.of(trigger);
 
@@ -378,7 +378,7 @@ public class MrpgWeaponSkills {
         spell.school = MrpgSkillSpells.berserkerSchool;
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
-        var trigger = SpellBuilder.Triggers.specificSpellHit("mrpg_lib:decapitate");
+        var trigger = MrpgSkillSpells.meleeSkillHit("mrpg_lib:decapitate");
         trigger.target_conditions = List.of(SpellBuilder.TargetConditions.dead());
         trigger.target_override = Spell.Trigger.TargetSelector.CASTER;
         spell.passive.triggers = List.of(trigger);

@@ -10,7 +10,6 @@
     "triggers": [
       {
         "type": "SPELL_CAST",
-        "chance": 0.25,
         "spell": {
           "id": "bards_rpg:encore"
         }
@@ -20,20 +19,25 @@
   "target": {
     "type": "FROM_TRIGGER"
   },
-  "impacts": [
-    {
-      "action": {
-        "type": "STATUS_EFFECT",
-        "apply_to_caster": true,
-        "status_effect": {
-          "effect_id": "mrpgc_skill_tree:radiant_encore",
-          "duration": 4.0,
-          "apply_mode": "ADD"
+  "deliver": {
+    "type": "STASH_EFFECT",
+    "stash_effect": {
+      "id": "mrpgc_skill_tree:radiant_encore",
+      "duration": 5.0,
+      "triggers": [
+        {
+          "type": "SPELL_CAST",
+          "spell": {
+            "type": "ACTIVE"
+          }
         }
-      }
+      ]
     }
-  ],
+  },
   "cost": {
-    "durability": 0
+    "durability": 0,
+    "cooldown": {
+      "duration": 20.0
+    }
   }
 }

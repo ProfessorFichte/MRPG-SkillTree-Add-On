@@ -2464,7 +2464,7 @@
       {
         "type": "skill_tree_rpgs:conditional_attribute",
         "data": {
-          "attribute": "minecraft:generic.attack_damage",
+          "attribute": "critical_strike:chance",
           "condition": {
             "equipment": {
               "slot": "mainhand",
@@ -2472,8 +2472,9 @@
             },
             "translationKey": "modifier_condition.mrpgc_skill_tree.rapier"
           },
+          "fallbackAttribute": "minecraft:generic.attack_damage",
           "operation": "multiply_base",
-          "value": 0.05
+          "value": 0.03999999910593033
         }
       }
     ],

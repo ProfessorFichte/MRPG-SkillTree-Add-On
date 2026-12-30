@@ -137,17 +137,6 @@ public class MRPGCSkillTreeClient {
                                         .count(2F).speed(0F, 0.1F))
                 )
         );
-        // Overwritten by the second TORRENT registration further below.
-        CustomParticleStatusEffect.register(
-                MrpgSkillEffects.TORRENT.effect,
-                new BuffParticleSpawner(
-                        ParticleGroupBuilder.magic(SpellEngineParticles.magic_stripe, ParticleGroup.Motion.ASCEND)
-                                .color(WATER_SPELL_COLOR.toRGBA())
-                                .batch(b -> b.shape(ParticleGroup.Shape.PIPE).widthFactor(2F)
-                                        .anchor(ParticleGroup.Anchor.GROUND)
-                                        .count(10F).speed(0.05F, 0.5F).extent(0.5F))
-                )
-        );
         CustomParticleStatusEffect.register(
                 MrpgSkillEffects.HYDRATION.effect,
                 new BuffParticleSpawner(

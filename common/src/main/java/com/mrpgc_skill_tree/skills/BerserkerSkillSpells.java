@@ -332,7 +332,7 @@ public class BerserkerSkillSpells {
         spell.school = MrpgSkillSpells.berserkerSchool;
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
-        var trigger = SpellBuilder.Triggers.specificSpellHit("berserker_rpg:northerners_guillotine");
+        var trigger = MrpgSkillSpells.customImpactHit("berserker_rpg:northerners_guillotine");
         trigger.target_conditions = List.of(SpellBuilder.TargetConditions.dead());
         spell.passive.triggers = List.of(trigger);
 
@@ -351,7 +351,7 @@ public class BerserkerSkillSpells {
         spell.school = MrpgSkillSpells.berserkerSchool;
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
-        var trigger = SpellBuilder.Triggers.specificSpellHit("berserker_rpg:northerners_guillotine");
+        var trigger = MrpgSkillSpells.customImpactHit("berserker_rpg:northerners_guillotine");
         trigger.target_conditions = List.of(SpellBuilder.TargetConditions.dead());
         spell.passive.triggers = List.of(trigger);
 
@@ -366,14 +366,14 @@ public class BerserkerSkillSpells {
     private static MrpgSkillSpells.Entry berserker_tier_1_passive_1() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "berserker_tier_1_passive_1");
         var title = "Cleave";
-        var description = "Melee hits have {trigger_chance} chance to deal additional damage according to the targets max health..";
+        var description = "Melee hits have {trigger_chance} chance to deal additional damage according to the targets max health.";
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.berserkerSchool;
         spell.range = 0;
 
         spell.target.type = Spell.Target.Type.FROM_TRIGGER;
         var trigger = SpellBuilder.Triggers.meleeAttackImpact();
-        trigger.chance = 0.15F;
+        trigger.chance = 0.25F;
         spell.passive.triggers = List.of(trigger);
 
         var maxHealthDamage = new Spell.Impact();

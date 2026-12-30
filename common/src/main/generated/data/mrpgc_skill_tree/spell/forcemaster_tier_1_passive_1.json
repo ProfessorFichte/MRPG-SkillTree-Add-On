@@ -55,7 +55,7 @@
   "cost": {
     "durability": 0,
     "cooldown": {
-      "duration": 5.0
+      "duration": 2.0
     }
   }
 }

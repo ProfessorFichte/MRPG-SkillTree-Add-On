@@ -7,7 +7,6 @@
     "triggers": [
       {
         "type": "ARROW_IMPACT",
-        "chance": 0.35,
         "target_conditions": [
           {
             "health_percent_below": 0.0
@@ -16,7 +15,6 @@
       },
       {
         "type": "SPELL_IMPACT_SPECIFIC",
-        "chance": 0.35,
         "target_conditions": [
           {
             "health_percent_below": 0.0
@@ -133,6 +131,9 @@
     }
   ],
   "cost": {
-    "durability": 0
+    "durability": 0,
+    "cooldown": {
+      "duration": 5.0
+    }
   }
 }

@@ -63,26 +63,20 @@ public class WaterSkillSpells {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "water_tier_2_spell_2_modifier_2");
         var title = "Persistent Bubbles";
         var effect = MrpgSkillEffects.PERSISTENT_BUBBLES;
-        var description = "Bubble Beam hits have {trigger_chance} chance to decrease movement speed and attack speed by "
+        var description = "Bubble Beam hits decrease movement speed and attack speed by "
                 + TooltipTokens.effect(effect.id, 0,
                         Identifier.of(EntityAttributes.GENERIC_MOVEMENT_SPEED.getIdAsString()),
                         TooltipTokens.Format.ABS)
                 + " for {effect_duration} seconds.";
-        var spell = MrpgSkillSpells.createModifierAlikePassiveSpell();
+        var spell = SpellBuilder.createSpellModifier();
         spell.school = MrpgSkillSpells.waterWizardSchool;
-        spell.range = 0;
 
-        spell.target.type = Spell.Target.Type.FROM_TRIGGER;
-        var trigger = SpellBuilder.Triggers.specificSpellHit("elemental_wizards_rpg:aqua_bubble_beam");
-        trigger.chance = 0.15F;
-        spell.passive.triggers = List.of(trigger);
+        var modifier = new Spell.Modifier();
+        modifier.spell_pattern = "elemental_wizards_rpg:aqua_bubble_beam";
+        modifier.mutate_impacts = Spell.Modifier.ImpactListModifier.APPEND;
+        modifier.impacts = List.of(SpellBuilder.Impacts.effectSet(effect.id.toString(), 5, 0));
 
-        var debuff = SpellBuilder.Impacts.effectSet(effect.id.toString(), 5, 0);
-        debuff.action.status_effect.refresh_duration = true;
-        spell.impacts = List.of(debuff);
-
-        SpellBuilder.Cost.cooldown(spell, 1F);
-
+        spell.modifiers = List.of(modifier);
 
         return new MrpgSkillSpells.Entry(id, spell, title, description, EnumSet.of(MrpgSkillSpells.Category.WATER));
     }
@@ -318,14 +312,13 @@ public class WaterSkillSpells {
     private static MrpgSkillSpells.Entry water_tier_2_passive_2() {
         var id = Identifier.of(MrpgSkillSpells.NAMESPACE, "water_tier_2_passive_2");
         var title = "Soothing Mist";
-        var description = "{trigger_chance} chance upon rolling to leave Soothing Mist behind for {cloud_duration} sec, cleansing negative conditions.";
+        var description = "Upon rolling, you leave Soothing Mist behind for {cloud_duration} sec, cleansing negative conditions.";
 
         var spell = SpellBuilder.createSpellPassive();
         spell.school = MrpgSkillSpells.waterWizardSchool;
         spell.range = 0;
 
         var trigger = SpellBuilder.Triggers.roll();
-        trigger.chance = 0.5F;
         spell.passive.triggers = List.of(trigger);
 
         spell.deliver.type = Spell.Delivery.Type.CLOUD;

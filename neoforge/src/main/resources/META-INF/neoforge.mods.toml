@@ -71,6 +71,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.mrpgc_skill_tree]]
+modId = "archers_expansion"
+type = "optional"
+versionRange = "[2.2.4,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.mrpgc_skill_tree]]
 modId = "elemental_wizards_rpg"
 type = "optional"
 versionRange = "[3.2.5,)"

@@ -223,7 +223,7 @@
         "data": {
           "containers": [
             {
-              "access": "MAGIC",
+              "access": "NONE",
               "access_param": "",
               "extra_tier_binding": 0,
               "max_spell_count": 0,
@@ -9821,7 +9821,7 @@
         "data": {
           "containers": [
             {
-              "access": "MAGIC",
+              "access": "NONE",
               "access_param": "",
               "extra_tier_binding": 0,
               "max_spell_count": 0,

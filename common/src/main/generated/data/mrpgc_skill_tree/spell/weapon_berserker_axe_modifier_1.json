@@ -10,7 +10,7 @@
     "triggers": [
       {
         "target_override": "CASTER",
-        "type": "SPELL_IMPACT_SPECIFIC",
+        "type": "MELEE_IMPACT",
         "target_conditions": [
           {
             "health_percent_below": 0.0
@@ -18,9 +18,6 @@
         ],
         "spell": {
           "id": "mrpg_lib:decapitate"
-        },
-        "impact": {
-          "impact_type": "DAMAGE"
         }
       }
     ]
